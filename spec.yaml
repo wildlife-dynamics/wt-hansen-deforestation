@@ -1,11 +1,13 @@
 id: hansen_deforestation
 
 requirements:
-  # 2.25.3 is the first published version with the GLM-drop/GAM-Bayesian
-  # work (ecoscope#848) - no more PYTHONPATH shadow needed.
   - name: ecoscope-platform
-    version: ">=2.25.3,<3.0.0"
+    version: ">=2.45.0,<3.0.0"
     channel: https://repo.prefix.dev/ecoscope-workflows/
+
+  - name: ecoscope-workflows-ext-custom
+    version: ">=0.3.2"
+    channel: https://repo.prefix.dev/ecoscope-workflows-custom/
 
   - name: pydeck
     version: "0.9.2"
@@ -53,6 +55,12 @@ rjsf-overrides:
     RemoteFileSpatialFeatures.properties.url.default: ""
     RemoteFileSpatialFeatures.properties.name_column.default: "name"
     RemoteFileSpatialFeatures.properties.layer.type: ["string", "null"]
+    # Dropdown of the chosen EarthRanger site's spatial feature groups (resolved by ecoscope-server).
+    EarthRangerSpatialFeatures.properties.spatial_features_group_name.ecoscope:transform:
+      - transformer: EarthRangerEnumResolver
+        transformer_kws:
+          type: spatial_feature_group
+          depends_on: properties.roi.properties.config.properties.data_source.properties.name
   properties:
     groupers.properties.groupers.items.anyOf:
       - "$ref": "#/$defs/ValueGrouper"
@@ -60,14 +68,16 @@ rjsf-overrides:
     groupers.properties.groupers.default:
       - "index_name": "name"
 
+    # EarthRanger first, so it's the default region source.
     roi.properties.config.anyOf:
-      [
-        { "$ref": "#/$defs/LocalFileSpatialFeatures" },
-        { "$ref": "#/$defs/RemoteFileSpatialFeatures" },
-      ]
+      - "$ref": "#/$defs/EarthRangerSpatialFeatures"
+      - "$ref": "#/$defs/LocalFileSpatialFeatures"
+      - "$ref": "#/$defs/RemoteFileSpatialFeatures"
 
-    hansen_image.properties.var.default: "UMD/hansen/global_forest_change_2024_v1_12"
-    hansen_image.properties.var.description: "Hansen Global Forest Change dataset image name."
+    Forest Analysis.properties.hansen_image.properties.var.title: "Hansen Dataset"
+    Forest Analysis.properties.hansen_image.properties.var.default: "UMD/hansen/global_forest_change_2025_v1_13"
+    Forest Analysis.properties.hansen_image.properties.var.description: >-
+      Earth Engine image of the Hansen Global Forest Change dataset.
 
     Forest Analysis.properties.tree_cover_threshold.properties.var.title: "Tree Cover Threshold"
     Forest Analysis.properties.tree_cover_threshold.properties.var.default: 60.0
@@ -89,7 +99,7 @@ rjsf-overrides:
       Start year of the analysis. The Hansen dataset baseline always starts from 2000.
     time_range.properties.until.description: >-
       End year of the analysis. Depends on the Hansen dataset selected
-      (e.g. UMD/hansen/global_forest_change_2024_v1_12 covers up to 2024).
+      (e.g. UMD/hansen/global_forest_change_2025_v1_13 covers up to 2025).
 
     # GAMM by default - its combined-fit random effect gives every region a
     # more robust estimate than fitting each in isolation (see the module
@@ -105,6 +115,9 @@ rjsf-overrides:
     # single random intercept, not spline flexibility - while max spline
     # coefficient SD only blows up at 8+ (0.73 at 8, 21.08 at 10) and stays
     # well-behaved (<=0.30) at 3-6. 5 matches the per-region GAM default.
+    # Fitting parameters go under the form's "Advanced Configurations" section.
+    Trend Analysis.properties.trend_model.ecoscope:advanced: true
+
     Trend Analysis.properties.trend_model.properties.model.default:
       model: "gamm"
       family_settings:
@@ -121,11 +134,15 @@ rjsf-overrides:
     # name_column is fixed to "name" (see the $defs override above) and
     # never a real per-workflow choice - hide it so users just point at a
     # file/URL without also needing to know which column holds region
-    # names. Positional, matching roi.config.anyOf's order: LocalFile, RemoteFile.
+    # names. Positional, matching roi.config.anyOf's order: EarthRanger,
+    # LocalFile, RemoteFile; ui:label hides the chosen source's heading.
     roi.config.anyOf:
-      - name_column:
+      - ui:label: false
+      - ui:label: false
+        name_column:
           ui:widget: hidden
-      - name_column:
+      - ui:label: false
+        name_column:
           ui:widget: hidden
 
     # Hide each variant's own redundant fieldset title (repeats what the
@@ -191,16 +208,12 @@ workflow:
     task: set_gee_connection
 
     # The time range is set based on the temporal coverage of the
-    # UMD/hansen/global_forest_change_2024_v1_12 dataset (2000–2024).
+    # UMD/hansen/global_forest_change_2025_v1_13 dataset (2000–2025).
   - name: Time Range
     id: time_range
     task: set_time_range
     partial:
       time_format: "%Y"
-
-  - name: Hansen Dataset
-    id: hansen_image
-    task: set_string_var
 
   - name: Set Groupers
     id: groupers
@@ -221,6 +234,10 @@ workflow:
     type: task-group
     description: ""
     tasks:
+      - name: ""
+        id: hansen_image
+        task: set_string_var
+
       - name: ""
         id: tree_cover_threshold
         task: set_float_var
@@ -245,6 +262,7 @@ workflow:
         - never
     partial:
       root_path: ${{ env.ECOSCOPE_WORKFLOWS_RESULTS }}
+      columns: null
       sanitize: true
       filename_prefix: forest_cover
       filetypes:
@@ -440,6 +458,7 @@ workflow:
             - never
         partial:
           root_path: ${{ env.ECOSCOPE_WORKFLOWS_RESULTS }}
+          columns: null
           sanitize: true
           filename_prefix: trend_predictions
           filetypes:
@@ -452,6 +471,7 @@ workflow:
         id: forest_cover_chart
         task: draw_historic_timeseries
         partial:
+          output_type: html
           current_value_column: "y"
           time_column: "time"
           current_value_title: "Observed Trend"

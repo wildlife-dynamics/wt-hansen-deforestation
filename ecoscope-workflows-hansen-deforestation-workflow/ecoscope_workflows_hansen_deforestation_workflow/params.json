@@ -25,8 +25,8 @@
       "properties": {
         "data_source": {
           "$ref": "#/$defs/GoogleEarthEngineConnection",
-          "title": "",
-          "description": "Select one of your configured data sources."
+          "description": "Select one of your configured data sources.",
+          "title": ""
         }
       },
       "required": [
@@ -39,23 +39,19 @@
       "additionalProperties": false,
       "properties": {
         "since": {
+          "description": "The start time",
           "format": "date-time",
           "title": "Since",
-          "type": "string",
-          "description": "The start time"
+          "type": "string"
         },
         "until": {
+          "description": "The end time",
           "format": "date-time",
           "title": "Until",
-          "type": "string",
-          "description": "The end time"
+          "type": "string"
         },
         "timezone": {
-          "allOf": [
-            {
-              "$ref": "#/$defs/TimezoneInfo"
-            }
-          ],
+          "$ref": "#/$defs/TimezoneInfo",
           "default": null,
           "title": "Timezone"
         }
@@ -68,25 +64,12 @@
       "description": "Choose the period of time to analyze.",
       "title": "Time Range"
     },
-    "hansen_image": {
-      "additionalProperties": false,
-      "properties": {
-        "var": {
-          "title": "",
-          "type": "string"
-        }
-      },
-      "required": [
-        "var"
-      ],
-      "type": "object",
-      "title": "Hansen Dataset"
-    },
     "groupers": {
       "additionalProperties": false,
       "properties": {
         "groupers": {
           "default": null,
+          "description": "            Specify how the data should be grouped to create the views for your dashboard.\n            This field is optional; if left blank, all the data will appear in a single view.\n            ",
           "items": {
             "anyOf": [
               {
@@ -102,8 +85,7 @@
             "title": "Group by"
           },
           "title": " ",
-          "type": "array",
-          "description": "            Specify how the data should be grouped to create the views for your dashboard.\n            This field is optional; if left blank, all the data will appear in a single view.\n            "
+          "type": "array"
         }
       },
       "type": "object",
@@ -134,6 +116,20 @@
       "type": "object",
       "title": "Load Region of Interest"
     },
+    "hansen_image": {
+      "additionalProperties": false,
+      "properties": {
+        "var": {
+          "title": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "var"
+      ],
+      "type": "object",
+      "title": ""
+    },
     "tree_cover_threshold": {
       "additionalProperties": false,
       "properties": {
@@ -153,17 +149,17 @@
       "properties": {
         "scale": {
           "default": 30,
-          "title": "Scale",
-          "type": "integer",
           "description": "Pixel scale in meters for reduction",
-          "ecoscope:advanced": true
+          "ecoscope:advanced": true,
+          "title": "Scale",
+          "type": "integer"
         },
         "max_pixels": {
           "default": 1000000000.0,
-          "title": "Max Pixels",
-          "type": "number",
           "description": "Maximum pixels for reduction",
-          "ecoscope:advanced": true
+          "ecoscope:advanced": true,
+          "title": "Max Pixels",
+          "type": "number"
         }
       },
       "required": [],
@@ -188,8 +184,9 @@
               "min_zoom": 0
             }
           ],
+          "description": "Select tile layers to use as base layers in map outputs. The first layer in the list will be the bottommost layer displayed.",
+          "ecoscope:advanced": true,
           "items": {
-            "title": "Base Layer",
             "anyOf": [
               {
                 "description": "A tiled raster layer loaded on-demand from a URL template (e.g., base maps).",
@@ -207,8 +204,8 @@
                     "default": 1,
                     "description": "Set layer transparency from 1 (fully visible) to 0 (hidden).",
                     "ecoscope:advanced": true,
-                    "maximum": 1.0,
-                    "minimum": 0.0,
+                    "maximum": 1,
+                    "minimum": 0,
                     "title": "Layer Opacity",
                     "type": "number"
                   }
@@ -232,8 +229,8 @@
                     "default": 1,
                     "description": "Set layer transparency from 1 (fully visible) to 0 (hidden).",
                     "ecoscope:advanced": true,
-                    "maximum": 1.0,
-                    "minimum": 0.0,
+                    "maximum": 1,
+                    "minimum": 0,
                     "title": "Layer Opacity",
                     "type": "number"
                   }
@@ -257,8 +254,8 @@
                     "default": 1,
                     "description": "Set layer transparency from 1 (fully visible) to 0 (hidden).",
                     "ecoscope:advanced": true,
-                    "maximum": 1.0,
-                    "minimum": 0.0,
+                    "maximum": 1,
+                    "minimum": 0,
                     "title": "Layer Opacity",
                     "type": "number"
                   }
@@ -282,8 +279,8 @@
                     "default": 1,
                     "description": "Set layer transparency from 1 (fully visible) to 0 (hidden).",
                     "ecoscope:advanced": true,
-                    "maximum": 1.0,
-                    "minimum": 0.0,
+                    "maximum": 1,
+                    "minimum": 0,
                     "title": "Layer Opacity",
                     "type": "number"
                   }
@@ -307,8 +304,8 @@
                     "default": 1,
                     "description": "Set layer transparency from 1 (fully visible) to 0 (hidden).",
                     "ecoscope:advanced": true,
-                    "maximum": 1.0,
-                    "minimum": 0.0,
+                    "maximum": 1,
+                    "minimum": 0,
                     "title": "Layer Opacity",
                     "type": "number"
                   }
@@ -330,8 +327,8 @@
                     "default": 1,
                     "description": "Set layer transparency from 1 (fully visible) to 0 (hidden).",
                     "ecoscope:advanced": true,
-                    "maximum": 1.0,
-                    "minimum": 0.0,
+                    "maximum": 1,
+                    "minimum": 0,
                     "title": "Custom Layer Opacity",
                     "type": "number"
                   },
@@ -351,12 +348,11 @@
                 "title": "Custom Layer (Advanced)",
                 "type": "object"
               }
-            ]
+            ],
+            "title": "Base Layer"
           },
           "title": " ",
-          "type": "array",
-          "description": "Select tile layers to use as base layers in map outputs. The first layer in the list will be the bottommost layer displayed.",
-          "ecoscope:advanced": true
+          "type": "array"
         }
       },
       "type": "object",
@@ -367,17 +363,6 @@
       "additionalProperties": false,
       "properties": {
         "model": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/LinearTrendModel"
-            },
-            {
-              "$ref": "#/$defs/GamTrendModel"
-            },
-            {
-              "$ref": "#/$defs/GammTrendModel"
-            }
-          ],
           "default": {
             "model": "gam",
             "family_settings": {
@@ -394,7 +379,26 @@
               "tune": null
             }
           },
-          "title": "Model"
+          "discriminator": {
+            "mapping": {
+              "gam": "#/$defs/GamTrendModel",
+              "gamm": "#/$defs/GammTrendModel",
+              "linear": "#/$defs/LinearTrendModel"
+            },
+            "propertyName": "model"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/LinearTrendModel"
+            },
+            {
+              "$ref": "#/$defs/GamTrendModel"
+            },
+            {
+              "$ref": "#/$defs/GammTrendModel"
+            }
+          ],
+          "title": "Trend Model"
         }
       },
       "type": "object",
@@ -545,16 +549,29 @@
       "title": "Category",
       "type": "object"
     },
+    "EarthRangerConnection": {
+      "properties": {
+        "name": {
+          "title": "Data Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "EarthRangerConnection",
+      "type": "object"
+    },
     "EarthRangerSpatialFeatures": {
       "properties": {
         "data_source": {
-          "description": "Select one of your configured EarthRanger data sources.",
-          "title": "Data Source",
-          "type": "string"
+          "$ref": "#/$defs/EarthRangerConnection",
+          "description": "Select one of your configured data sources.",
+          "title": ""
         },
         "spatial_features_group_name": {
-          "description": "Name of the spatial features group in EarthRanger",
-          "title": "Spatial Features Group Name",
+          "description": "The EarthRanger spatial feature group to use.",
+          "title": "Spatial Feature Group",
           "type": "string"
         }
       },
@@ -638,18 +655,11 @@
         "model": {
           "const": "gam",
           "default": "gam",
-          "enum": [
-            "gam"
-          ],
           "title": "Model",
           "type": "string"
         },
         "family_settings": {
-          "allOf": [
-            {
-              "$ref": "#/$defs/GammFamilySettings"
-            }
-          ],
+          "$ref": "#/$defs/GammFamilySettings",
           "default": {
             "family": "gaussian"
           },
@@ -657,11 +667,7 @@
           "title": "Distribution Family"
         },
         "spline_settings": {
-          "allOf": [
-            {
-              "$ref": "#/$defs/GammSplineSettings"
-            }
-          ],
+          "$ref": "#/$defs/GammSplineSettings",
           "default": {
             "degree_of_freedom": 10
           },
@@ -669,11 +675,7 @@
           "title": "Spline Shape"
         },
         "mcmc_settings": {
-          "allOf": [
-            {
-              "$ref": "#/$defs/GammMcmcSettings"
-            }
-          ],
+          "$ref": "#/$defs/GammMcmcSettings",
           "default": {
             "inference_method": "mcmc",
             "draws": 500,
@@ -795,18 +797,11 @@
         "model": {
           "const": "gamm",
           "default": "gamm",
-          "enum": [
-            "gamm"
-          ],
           "title": "Model",
           "type": "string"
         },
         "family_settings": {
-          "allOf": [
-            {
-              "$ref": "#/$defs/GammFamilySettings"
-            }
-          ],
+          "$ref": "#/$defs/GammFamilySettings",
           "default": {
             "family": "gaussian"
           },
@@ -814,11 +809,7 @@
           "title": "Distribution Family"
         },
         "spline_settings": {
-          "allOf": [
-            {
-              "$ref": "#/$defs/GammSplineSettings"
-            }
-          ],
+          "$ref": "#/$defs/GammSplineSettings",
           "default": {
             "degree_of_freedom": 10
           },
@@ -826,11 +817,7 @@
           "title": "Spline Shape"
         },
         "mcmc_settings": {
-          "allOf": [
-            {
-              "$ref": "#/$defs/GammMcmcSettings"
-            }
-          ],
+          "$ref": "#/$defs/GammMcmcSettings",
           "default": {
             "inference_method": "mcmc",
             "draws": 500,
@@ -851,18 +838,11 @@
         "model": {
           "const": "linear",
           "default": "linear",
-          "enum": [
-            "linear"
-          ],
           "title": "Model",
           "type": "string"
         },
         "intercept_settings": {
-          "allOf": [
-            {
-              "$ref": "#/$defs/AddInterceptSettings"
-            }
-          ],
+          "$ref": "#/$defs/AddInterceptSettings",
           "default": {
             "add_intercept": true
           },
@@ -898,9 +878,9 @@
       "workflow_details",
       "gee_project_name",
       "time_range",
-      "hansen_image",
       "groupers",
       "roi",
+      "hansen_image",
       "tree_cover_threshold",
       "forest_cover_trends",
       "base_map_defs",

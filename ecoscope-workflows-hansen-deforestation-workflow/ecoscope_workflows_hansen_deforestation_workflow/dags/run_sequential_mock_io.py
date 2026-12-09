@@ -10,7 +10,6 @@ import os
 import warnings  # 🧪
 from typing import Any
 
-from ecoscope.platform.tasks.config import set_string_var as set_string_var
 from ecoscope.platform.tasks.config import set_workflow_details as set_workflow_details
 from ecoscope.platform.tasks.filter import set_time_range as set_time_range
 from ecoscope.platform.tasks.groupby import set_groupers as set_groupers
@@ -29,12 +28,21 @@ load_spatial_features_group = create_func_magicmock(  # 🧪
     anchor="ecoscope.platform.tasks.io",  # 🧪
     func_name="load_spatial_features_group",  # 🧪
 )  # 🧪
-from ecoscope.platform.tasks.analysis import (
-    create_forest_layers as create_forest_layers,
-)
-from ecoscope.platform.tasks.analysis import (
-    extract_forest_cover_trends as extract_forest_cover_trends,
-)
+from ecoscope.platform.tasks.config import set_float_var as set_float_var
+from ecoscope.platform.tasks.config import set_string_var as set_string_var
+from ecoscope.platform.tasks.groupby import split_groups as split_groups
+
+extract_forest_cover_trends = create_func_magicmock(  # 🧪
+    anchor="ecoscope.platform.tasks.analysis",  # 🧪
+    func_name="extract_forest_cover_trends",  # 🧪
+)  # 🧪
+from ecoscope.platform.tasks.io import persist_df_wrapper as persist_df_wrapper
+from ecoscope.platform.tasks.skip import never as never
+
+create_forest_layers = create_func_magicmock(  # 🧪
+    anchor="ecoscope.platform.tasks.analysis",  # 🧪
+    func_name="create_forest_layers",  # 🧪
+)  # 🧪
 from ecoscope.platform.tasks.analysis import fit_trend_model as fit_trend_model
 from ecoscope.platform.tasks.analysis import predict_trend_model as predict_trend_model
 from ecoscope.platform.tasks.analysis import set_trend_model as set_trend_model
@@ -44,13 +52,10 @@ from ecoscope.platform.tasks.analysis._trend_analysis import (
 from ecoscope.platform.tasks.analysis._trend_analysis import (
     is_not_gamm_trend_model as is_not_gamm_trend_model,
 )
-from ecoscope.platform.tasks.config import set_float_var as set_float_var
 from ecoscope.platform.tasks.groupby import groupbykey as groupbykey
 from ecoscope.platform.tasks.groupby import (
     groupbykey_passthrough_skip as groupbykey_passthrough_skip,
 )
-from ecoscope.platform.tasks.groupby import split_groups as split_groups
-from ecoscope.platform.tasks.io import persist_df_wrapper as persist_df_wrapper
 from ecoscope.platform.tasks.io import persist_text as persist_text
 from ecoscope.platform.tasks.results import (
     create_map_widget_single_view as create_map_widget_single_view,
@@ -69,7 +74,6 @@ from ecoscope.platform.tasks.results import gather_dashboard as gather_dashboard
 from ecoscope.platform.tasks.results import merge_tile_layers as merge_tile_layers
 from ecoscope.platform.tasks.results import merge_widget_views as merge_widget_views
 from ecoscope.platform.tasks.results import set_base_maps as set_base_maps
-from ecoscope.platform.tasks.skip import never as never
 from ecoscope.platform.tasks.transformation import (
     concat_dataframes as concat_dataframes,
 )
@@ -132,23 +136,6 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .call()
     )
 
-    hansen_image = (
-        task(set_string_var)
-        .validate()
-        .set_task_instance_id("hansen_image")
-        .handle_errors()
-        .with_tracing()
-        .skipif(
-            conditions=[
-                any_is_empty_df,
-                any_dependency_skipped,
-            ],
-            unpack_depth=1,
-        )
-        .partial(**(params.get("hansen_image") or {}))
-        .call()
-    )
-
     groupers = (
         task(set_groupers)
         .validate()
@@ -200,6 +187,23 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .call()
     )
 
+    hansen_image = (
+        task(set_string_var)
+        .validate()
+        .set_task_instance_id("hansen_image")
+        .handle_errors()
+        .with_tracing()
+        .skipif(
+            conditions=[
+                any_is_empty_df,
+                any_dependency_skipped,
+            ],
+            unpack_depth=1,
+        )
+        .partial(**(params.get("hansen_image") or {}))
+        .call()
+    )
+
     tree_cover_threshold = (
         task(set_float_var)
         .validate()
@@ -219,7 +223,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
 
     forest_cover_trends = (
         task(extract_forest_cover_trends)
-        .validate()
+        # 🧪 validation omitted for mocked IO task (returns pre-loaded example data)
         .set_task_instance_id("forest_cover_trends")
         .handle_errors()
         .with_tracing()
@@ -254,6 +258,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         )
         .partial(
             root_path=os.environ["ECOSCOPE_WORKFLOWS_RESULTS"],
+            columns=None,
             sanitize=True,
             filename_prefix="forest_cover",
             filetypes=["parquet"],
@@ -264,7 +269,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
 
     forest_layers = (
         task(create_forest_layers)
-        .validate()
+        # 🧪 validation omitted for mocked IO task (returns pre-loaded example data)
         .set_task_instance_id("forest_layers")
         .handle_errors()
         .with_tracing()
@@ -619,6 +624,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         )
         .partial(
             root_path=os.environ["ECOSCOPE_WORKFLOWS_RESULTS"],
+            columns=None,
             sanitize=True,
             filename_prefix="trend_predictions",
             filetypes=["parquet"],
@@ -641,6 +647,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             unpack_depth=1,
         )
         .partial(
+            output_type="html",
             current_value_column="y",
             time_column="time",
             current_value_title="Observed Trend",

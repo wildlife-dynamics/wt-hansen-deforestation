@@ -5,12 +5,15 @@
 
 ```yaml
 # fingerprint:
-artifacts_sha256_basic: f44116c2a9bfd7d705fa790c72ebf07078c9bf08e20d5dc063a04992aa3fe834
-artifacts_sha256_strict: fbe3904f340ae6fb9ed3f66965f49cff1d7de23e7ac5f2286668c788d2065b39
+artifacts_sha256_basic: 2089447135b082a46209d807c528191b40430b96440573656e8ef94985d8a506
+artifacts_sha256_strict: a807a1a6f1dcd4d524763a791741e1e896cd3adc216a11c616dcd97ac1db67da
 installed_requirements:
 - channel: https://repo.prefix.dev/ecoscope-workflows/
   name: ecoscope-platform
-  version: {version: ==2.25.3}
+  version: {version: ==2.45.0}
+- channel: https://repo.prefix.dev/ecoscope-workflows-custom/
+  name: ecoscope-workflows-ext-custom
+  version: {version: ==0.3.2}
 - channel: conda-forge
   name: pydeck
   version: {version: ==0.9.2}
@@ -22,15 +25,16 @@ installed_requirements:
   version: {version: ==1.3.2}
 - channel: conda-forge
   name: bambi
-  version: {version: ==0.21.0}
+  version: {version: ==0.22.0}
 - channel: conda-forge
   name: pymc
-  version: {version: ==6.3.1}
-params_sha256: 59e16a068726d1bc45d85c5597917f2e8bc83a95039f0b8a85925fe989d761a5
-spec_sha256: 2fdd09f0ff7459883e113be2c08b610ecb356ba12f8b80edd85c79984d86e348
+  version: {version: ==6.4.0}
+params_sha256: 4e54d6a95cb015fe06a25f5afa316f7142b220054ce9d2f45e9676fb9e7cfa43
+spec_sha256: cbb3e9258027cede1c6828d243791cc9f40d151ed9803c3416ae8a8945933c58
 
 ```
 
 # ecoscope-workflows-hansen-deforestation-workflow
 
 ![](graph.png)
+

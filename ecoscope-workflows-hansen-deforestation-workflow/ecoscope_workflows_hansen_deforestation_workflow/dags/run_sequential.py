@@ -119,23 +119,6 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .call()
     )
 
-    hansen_image = (
-        task(set_string_var)
-        .validate()
-        .set_task_instance_id("hansen_image")
-        .handle_errors()
-        .with_tracing()
-        .skipif(
-            conditions=[
-                any_is_empty_df,
-                any_dependency_skipped,
-            ],
-            unpack_depth=1,
-        )
-        .partial(**(params.get("hansen_image") or {}))
-        .call()
-    )
-
     groupers = (
         task(set_groupers)
         .validate()
@@ -184,6 +167,23 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             unpack_depth=1,
         )
         .partial(df=roi, groupers=groupers, **(params.get("split_roi_groups") or {}))
+        .call()
+    )
+
+    hansen_image = (
+        task(set_string_var)
+        .validate()
+        .set_task_instance_id("hansen_image")
+        .handle_errors()
+        .with_tracing()
+        .skipif(
+            conditions=[
+                any_is_empty_df,
+                any_dependency_skipped,
+            ],
+            unpack_depth=1,
+        )
+        .partial(**(params.get("hansen_image") or {}))
         .call()
     )
 
@@ -241,6 +241,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         )
         .partial(
             root_path=os.environ["ECOSCOPE_WORKFLOWS_RESULTS"],
+            columns=None,
             sanitize=True,
             filename_prefix="forest_cover",
             filetypes=["parquet"],
@@ -606,6 +607,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         )
         .partial(
             root_path=os.environ["ECOSCOPE_WORKFLOWS_RESULTS"],
+            columns=None,
             sanitize=True,
             filename_prefix="trend_predictions",
             filetypes=["parquet"],
@@ -628,6 +630,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             unpack_depth=1,
         )
         .partial(
+            output_type="html",
             current_value_column="y",
             time_column="time",
             current_value_title="Observed Trend",

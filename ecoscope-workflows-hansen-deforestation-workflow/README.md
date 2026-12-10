@@ -5,8 +5,8 @@
 
 ```yaml
 # fingerprint:
-artifacts_sha256_basic: 65a3b9a8c568e88718c53c45954c1aa5c3fa753a7dbb27c703c474b9174e6c4b
-artifacts_sha256_strict: 1e4903c976728aae85514008f779a0080183b1cad9c0ee21410cb35c4dc386e0
+artifacts_sha256_basic: ea4fc507e85d6d2d5a98df4be6b335b27b7e468a6aea9bd474dd997018813dab
+artifacts_sha256_strict: 0d97b51e47b2ff4c3cf6d515f3da28300378fc6b0984c7421e50a67f0868db48
 installed_requirements:
 - channel: https://repo.prefix.dev/ecoscope-workflows/
   name: ecoscope-platform
@@ -30,7 +30,7 @@ installed_requirements:
   name: pymc
   version: {version: ==6.4.0}
 params_sha256: 4e54d6a95cb015fe06a25f5afa316f7142b220054ce9d2f45e9676fb9e7cfa43
-spec_sha256: 7644221971f47c66409f8785443ac1efbd995121e77d584e3a55b9b1d805fcad
+spec_sha256: 3c0919f0e3550cfbd4cd7de4308f0edd855250d1aa1a3ace06bb3a505b9e3cab
 
 ```
 

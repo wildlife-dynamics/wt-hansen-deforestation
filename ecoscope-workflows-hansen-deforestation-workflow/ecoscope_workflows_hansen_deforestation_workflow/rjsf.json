@@ -619,7 +619,8 @@
         "spatial_features_group_name"
       ],
       "title": "EarthRanger",
-      "type": "object"
+      "type": "object",
+      "additionalProperties": false
     },
     "LocalFileSpatialFeatures": {
       "properties": {

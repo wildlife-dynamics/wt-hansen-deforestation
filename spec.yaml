@@ -90,6 +90,10 @@ rjsf-overrides:
     ValueGrouper.properties.index_name.oneOf:
       [{ "const": "name", "title": "Region of Interest" }]
 
+    # The server validates submissions against this schema. Without this, extra keys
+    # (e.g. source: local_file + file_path) pass and select the hidden file/URL loaders.
+    EarthRangerSpatialFeatures.additionalProperties: false
+
     LocalFileSpatialFeatures.properties.file_path.default: ""
     # groupers.index_name is already locked to a single fixed "Region of
     # Interest" choice below (always the "name" column), and

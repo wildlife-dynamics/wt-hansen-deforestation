@@ -1,0 +1,36 @@
+earthranger-roi:
+  name: EarthRanger ROI
+  description: Forest cover trend per region, with regions from an EarthRanger spatial feature group.
+  params:
+    workflow_details:
+      name: "Hansen Deforestation"
+      description: "Forest cover trend analysis using the Hansen Global Forest Change dataset."
+    gee_project_name:
+      data_source:
+        name: ecoscope_poc
+    hansen_image:
+      var: "UMD/hansen/global_forest_change_2025_v1_13"
+    time_range:
+      since: "2015-01-01T00:00:00.000Z"
+      until: "2023-12-31T23:59:59.000Z"
+    roi:
+      config:
+        data_source:
+          name: EarthRanger
+        spatial_features_group_name: "ROIs"
+    groupers:
+      groupers:
+        - index_name: "name"
+    tree_cover_threshold:
+      var: 60.0
+    # GAM, not GAMM: the mocked forest-cover data has no per-region name column,
+    # so GAMM's combined fit can't run on it. GAMM is checked against real data.
+    trend_model:
+      model:
+        model: "gam"
+        spline_settings:
+          degree_of_freedom: 5
+    map_widget_title:
+      var: "Forest Change Map"
+    chart_widget_title:
+      var: "Forest Cover Trend Chart"

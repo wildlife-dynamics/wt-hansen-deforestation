@@ -415,13 +415,12 @@
                   "$ref": "#/$defs/GammTrendModel"
                 }
               ],
-              "title": "Trend Model"
+              "title": "Model"
             }
           },
           "type": "object",
           "required": [],
-          "title": "",
-          "ecoscope:advanced": true
+          "title": ""
         }
       }
     },
@@ -978,7 +977,7 @@
     "Trend Analysis": {
       "trend_model": {
         "model": {
-          "anyOf": [
+          "oneOf": [
             {
               "ui:options": {
                 "label": false

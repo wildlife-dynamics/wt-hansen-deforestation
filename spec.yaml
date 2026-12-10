@@ -1,5 +1,53 @@
 id: hansen_deforestation
 
+metadata:
+  name: Hansen Deforestation
+  description: >-
+    Tracks forest cover and forest loss over time inside EarthRanger regions, using the Hansen
+    Global Forest Change dataset from Google Earth Engine. Fits a trend model to each region's
+    forest cover and outputs a forest change map and a forest cover trend chart per region, plus
+    the data as files.
+  maintainers:
+    - name: Zakariya Husayn
+      email: zakariya@wildlifedynamics.com
+      role: owner
+    - name: Yun Wu
+      email: yun@wildlifedynamics.com
+      role: reviewer
+  outputs:
+    - name: Forest Cover Dashboard
+      type: dashboard
+      description: >-
+        A dashboard with the forest change map and the forest cover trend chart, one view per
+        region.
+      indicators:
+        - name: Forest Cover
+    - name: Forest Change Map
+      type: map
+      description: >-
+        A map of tree cover and forest loss by year inside each region.
+      indicators:
+        - name: Forest Cover
+        - name: Forest Loss
+    - name: Forest Cover Trend Chart
+      type: plot
+      description: >-
+        Forest cover over time for each region, with the fitted trend line.
+      indicators:
+        - name: Forest Cover
+    - name: Forest Cover Data
+      type: file
+      description: >-
+        The yearly forest cover values and fitted trend as files.
+      indicators:
+        - name: Forest Cover
+  license: BSD-3-Clause
+  repository: https://github.com/wildlife-dynamics/wt-hansen-deforestation
+  documentation: https://github.com/wildlife-dynamics/wt-hansen-deforestation#readme
+  readme: README.md
+  keywords: [deforestation, forest-loss, hansen, earth-engine, trend, gam, gamm]
+  thumbnail: resources/thumbnail.png
+
 requirements:
   - name: ecoscope-platform
     version: ">=2.45.0,<3.0.0"
@@ -68,11 +116,10 @@ rjsf-overrides:
     groupers.properties.groupers.default:
       - "index_name": "name"
 
-    # EarthRanger first, so it's the default region source.
+    # Ecoscope web takes no file inputs, so the form offers EarthRanger regions only.
+    # The local-file and URL loaders stay in the workflow, just off the form.
     roi.properties.config.anyOf:
       - "$ref": "#/$defs/EarthRangerSpatialFeatures"
-      - "$ref": "#/$defs/LocalFileSpatialFeatures"
-      - "$ref": "#/$defs/RemoteFileSpatialFeatures"
 
     Forest Analysis.properties.hansen_image.properties.var.title: "Hansen Dataset"
     Forest Analysis.properties.hansen_image.properties.var.default: "UMD/hansen/global_forest_change_2025_v1_13"
@@ -130,19 +177,10 @@ rjsf-overrides:
         chains: 2
         random_seed: null
   uiSchema:
-    # name_column is fixed to "name" (see the $defs override above) and
-    # never a real per-workflow choice - hide it so users just point at a
-    # file/URL without also needing to know which column holds region
-    # names. Positional, matching roi.config.anyOf's order: EarthRanger,
-    # LocalFile, RemoteFile; ui:label hides the chosen source's heading.
+    # Positional, matching roi.config.anyOf (EarthRanger only); ui:label hides
+    # the source's heading.
     roi.config.anyOf:
       - ui:label: false
-      - ui:label: false
-        name_column:
-          ui:widget: hidden
-      - ui:label: false
-        name_column:
-          ui:widget: hidden
 
     # Hide each variant's own redundant fieldset title (repeats what the
     # Trend Model dropdown itself already shows selected), each wrapper

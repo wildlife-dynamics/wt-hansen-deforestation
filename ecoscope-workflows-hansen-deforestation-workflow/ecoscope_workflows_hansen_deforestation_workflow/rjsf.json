@@ -98,12 +98,6 @@
           "anyOf": [
             {
               "$ref": "#/$defs/EarthRangerSpatialFeatures"
-            },
-            {
-              "$ref": "#/$defs/LocalFileSpatialFeatures"
-            },
-            {
-              "$ref": "#/$defs/RemoteFileSpatialFeatures"
             }
           ],
           "title": "Spatial Feature Data Source"
@@ -958,18 +952,6 @@
         "anyOf": [
           {
             "ui:label": false
-          },
-          {
-            "ui:label": false,
-            "name_column": {
-              "ui:widget": "hidden"
-            }
-          },
-          {
-            "ui:label": false,
-            "name_column": {
-              "ui:widget": "hidden"
-            }
           }
         ]
       }

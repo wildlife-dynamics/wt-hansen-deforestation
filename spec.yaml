@@ -115,9 +115,8 @@ rjsf-overrides:
     # single random intercept, not spline flexibility - while max spline
     # coefficient SD only blows up at 8+ (0.73 at 8, 21.08 at 10) and stays
     # well-behaved (<=0.30) at 3-6. 5 matches the per-region GAM default.
-    # Fitting parameters go under the form's "Advanced Configurations" section.
-    Trend Analysis.properties.trend_model.ecoscope:advanced: true
-
+    # wt-compiler 0.12 surfaces the task's Field title "Trend Model"; keep the pre-upgrade label.
+    Trend Analysis.properties.trend_model.properties.model.title: "Model"
     Trend Analysis.properties.trend_model.properties.model.default:
       model: "gamm"
       family_settings:
@@ -157,7 +156,9 @@ rjsf-overrides:
     # GAM and GAMM now have identical field shapes (GAM lost GLM's old
     # smoothing_settings/bounds_settings when it moved to PyMC/Bambi, same
     # machinery as GAMM minus the per-site random effect).
-    Trend Analysis.trend_model.model.anyOf:
+    # wt-compiler 0.12 emits the trend model as a discriminated oneOf, so these
+    # per-variant ui entries sit under oneOf, in TrendModel union order (Linear, GAM, GAMM).
+    Trend Analysis.trend_model.model.oneOf:
       - ui:options:
           label: false
         model:

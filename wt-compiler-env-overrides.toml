@@ -1,0 +1,7 @@
+# Dev only, do not commit: build against the local ecoscope branch (wildlife-dynamics/ecoscope#997).
+[feature.default.pypi-dependencies]
+ecoscope = { path = "/Users/zak/Documents/w-dynamics/ecoscope-trend-advanced", editable = true }
+
+# Local ecoscope requires sqlalchemy<2.1; keep conda from solving 2.1.x.
+[feature.default.dependencies]
+sqlalchemy = "<2.1"

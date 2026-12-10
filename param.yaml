@@ -19,10 +19,9 @@ groupers:
 tree_cover_threshold:
   var: 60.0
 trend_model:
-  model:
-    model: "gamm"
-    spline_settings:
-      degree_of_freedom: 5
+  model: "gamm"
+  spline_settings:
+    degree_of_freedom: 5
 map_widget_title:
   var: "Forest Change Map"
 chart_widget_title:

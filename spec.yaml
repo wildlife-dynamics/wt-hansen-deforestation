@@ -39,6 +39,9 @@ requirements:
 
 rjsf-overrides:
   $defs:
+    # Hansen's GAM/GAMM spline default (see the Trend Analysis note below). Set on
+    # the inner field: the web form ignores a default on the spline_settings object.
+    GammSplineSettings.properties.degree_of_freedom.default: 5
     ValueGrouper.properties.index_name.oneOf:
       [{ "const": "name", "title": "Region of Interest" }]
 
@@ -115,20 +118,7 @@ rjsf-overrides:
     # single random intercept, not spline flexibility - while max spline
     # coefficient SD only blows up at 8+ (0.73 at 8, 21.08 at 10) and stays
     # well-behaved (<=0.30) at 3-6. 5 matches the per-region GAM default.
-    # wt-compiler 0.12 surfaces the task's Field title "Trend Model"; keep the pre-upgrade label.
-    Trend Analysis.properties.trend_model.properties.model.title: "Model"
-    Trend Analysis.properties.trend_model.properties.model.default:
-      model: "gamm"
-      family_settings:
-        family: "gaussian"
-      spline_settings:
-        degree_of_freedom: 5
-      mcmc_settings:
-        inference_method: "mcmc"
-        draws: 500
-        tune: null
-        chains: 2
-        random_seed: null
+    Trend Analysis.properties.trend_model.properties.model.default: "gamm"
   uiSchema:
     # name_column is fixed to "name" (see the $defs override above) and
     # never a real per-workflow choice - hide it so users just point at a
@@ -143,55 +133,6 @@ rjsf-overrides:
       - ui:label: false
         name_column:
           ui:widget: hidden
-
-    # Hide each variant's own redundant fieldset title (repeats what the
-    # Trend Model dropdown itself already shows selected), each wrapper
-    # field's own title (see the $defs overrides above) so only the inner
-    # field's normal-sized label shows, and the variant's own `model` const
-    # field entirely (ui:widget: hidden, not just label:false - it's a fixed,
-    # non-editable value that just repeats the dropdown selection, carrying
-    # no real choice to preserve - matches home-range's own treatment of the
-    # analogous auto_scale_or_custom const field). Positional, matching
-    # TrendModel's union order: LinearTrendModel, GamTrendModel, GammTrendModel.
-    # GAM and GAMM now have identical field shapes (GAM lost GLM's old
-    # smoothing_settings/bounds_settings when it moved to PyMC/Bambi, same
-    # machinery as GAMM minus the per-site random effect).
-    # wt-compiler 0.12 emits the trend model as a discriminated oneOf, so these
-    # per-variant ui entries sit under oneOf, in TrendModel union order (Linear, GAM, GAMM).
-    Trend Analysis.trend_model.model.oneOf:
-      - ui:options:
-          label: false
-        model:
-          ui:widget: hidden
-        intercept_settings:
-          ui:options:
-            label: false
-      - ui:options:
-          label: false
-        model:
-          ui:widget: hidden
-        family_settings:
-          ui:options:
-            label: false
-        spline_settings:
-          ui:options:
-            label: false
-        mcmc_settings:
-          ui:options:
-            label: false
-      - ui:options:
-          label: false
-        model:
-          ui:widget: hidden
-        family_settings:
-          ui:options:
-            label: false
-        spline_settings:
-          ui:options:
-            label: false
-        mcmc_settings:
-          ui:options:
-            label: false
 
 task-instance-defaults:
   skipif:

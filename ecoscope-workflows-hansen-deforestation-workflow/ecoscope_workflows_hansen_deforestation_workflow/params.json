@@ -363,42 +363,59 @@
       "additionalProperties": false,
       "properties": {
         "model": {
-          "default": {
-            "model": "gam",
-            "family_settings": {
-              "family": "gaussian"
-            },
-            "spline_settings": {
-              "degree_of_freedom": 10
-            },
-            "mcmc_settings": {
-              "chains": 2,
-              "draws": 500,
-              "inference_method": "mcmc",
-              "random_seed": null,
-              "tune": null
-            }
-          },
-          "discriminator": {
-            "mapping": {
-              "gam": "#/$defs/GamTrendModel",
-              "gamm": "#/$defs/GammTrendModel",
-              "linear": "#/$defs/LinearTrendModel"
-            },
-            "propertyName": "model"
-          },
+          "default": "gam",
           "oneOf": [
             {
-              "$ref": "#/$defs/LinearTrendModel"
+              "const": "linear",
+              "title": "Linear Regression"
             },
             {
-              "$ref": "#/$defs/GamTrendModel"
+              "const": "gam",
+              "title": "Generalized Additive Model (GAM)"
             },
             {
-              "$ref": "#/$defs/GammTrendModel"
+              "const": "gamm",
+              "title": "Generalized Additive Mixed Model (GAMM)"
             }
           ],
-          "title": "Trend Model"
+          "title": "Model",
+          "type": "string"
+        },
+        "intercept_settings": {
+          "$ref": "#/$defs/AddInterceptSettings",
+          "default": {
+            "add_intercept": true
+          },
+          "ecoscope:advanced": true,
+          "title": "Add Intercept (Linear only)"
+        },
+        "family_settings": {
+          "$ref": "#/$defs/GammFamilySettings",
+          "default": {
+            "family": "gaussian"
+          },
+          "ecoscope:advanced": true,
+          "title": "Distribution Family (GAM/GAMM only)"
+        },
+        "spline_settings": {
+          "$ref": "#/$defs/GammSplineSettings",
+          "default": {
+            "degree_of_freedom": 10
+          },
+          "ecoscope:advanced": true,
+          "title": "Spline Shape (GAM/GAMM only)"
+        },
+        "mcmc_settings": {
+          "$ref": "#/$defs/GammMcmcSettings",
+          "default": {
+            "inference_method": "mcmc",
+            "draws": 500,
+            "tune": null,
+            "chains": 2,
+            "random_seed": null
+          },
+          "ecoscope:advanced": true,
+          "title": "MCMC Sampling (GAM/GAMM only)"
         }
       },
       "type": "object",
@@ -649,47 +666,6 @@
       "title": "AddInterceptSettings",
       "type": "object"
     },
-    "GamTrendModel": {
-      "description": "Bayesian generalized additive model via B-splines, fit with PyMC\n(through Bambi). Smooths the trend rather than fitting a straight line;\nthe recommended default for most trend charts. Like GammTrendModel but\nwith no per-site random effect - fits and predicts independently per\nsite rather than pooling across sites (see GammTrendModel's docstring\nfor when that pooling applies).",
-      "properties": {
-        "model": {
-          "const": "gam",
-          "default": "gam",
-          "title": "Model",
-          "type": "string"
-        },
-        "family_settings": {
-          "$ref": "#/$defs/GammFamilySettings",
-          "default": {
-            "family": "gaussian"
-          },
-          "ecoscope:advanced": true,
-          "title": "Distribution Family"
-        },
-        "spline_settings": {
-          "$ref": "#/$defs/GammSplineSettings",
-          "default": {
-            "degree_of_freedom": 10
-          },
-          "ecoscope:advanced": true,
-          "title": "Spline Shape"
-        },
-        "mcmc_settings": {
-          "$ref": "#/$defs/GammMcmcSettings",
-          "default": {
-            "inference_method": "mcmc",
-            "draws": 500,
-            "tune": null,
-            "chains": 2,
-            "random_seed": null
-          },
-          "ecoscope:advanced": true,
-          "title": "MCMC Sampling"
-        }
-      },
-      "title": "Generalized Additive Model (GAM)",
-      "type": "object"
-    },
     "GammFamilySettings": {
       "properties": {
         "family": {
@@ -790,68 +766,6 @@
       },
       "title": "GammSplineSettings",
       "type": "object"
-    },
-    "GammTrendModel": {
-      "description": "Bayesian generalized additive mixed model with per-site random\neffects. A workflow fits this once across every site's combined data\n(site_ids derived automatically from a \"name\" column if present - see\nfit_trend_model), then predicts each site's own group-specific curve\nfrom that shared fit (see predict_trend_model's `dataframe` parameter) -\nunlike Linear and GAM, which each fit and predict independently per\nsite. Both this and GAM are Bayesian (fit via PyMC/Bambi), giving\ngenuine credible intervals rather than frequentist confidence intervals,\nat the added cost of MCMC sampling - both fitting and (since a fitted\nestimator can't cross a task boundary) every downstream prediction refit\nthis model from scratch, making it substantially slower than Linear.",
-      "properties": {
-        "model": {
-          "const": "gamm",
-          "default": "gamm",
-          "title": "Model",
-          "type": "string"
-        },
-        "family_settings": {
-          "$ref": "#/$defs/GammFamilySettings",
-          "default": {
-            "family": "gaussian"
-          },
-          "ecoscope:advanced": true,
-          "title": "Distribution Family"
-        },
-        "spline_settings": {
-          "$ref": "#/$defs/GammSplineSettings",
-          "default": {
-            "degree_of_freedom": 10
-          },
-          "ecoscope:advanced": true,
-          "title": "Spline Shape"
-        },
-        "mcmc_settings": {
-          "$ref": "#/$defs/GammMcmcSettings",
-          "default": {
-            "inference_method": "mcmc",
-            "draws": 500,
-            "tune": null,
-            "chains": 2,
-            "random_seed": null
-          },
-          "ecoscope:advanced": true,
-          "title": "MCMC Sampling"
-        }
-      },
-      "title": "Generalized Additive Mixed Model (GAMM)",
-      "type": "object"
-    },
-    "LinearTrendModel": {
-      "description": "Ordinary least squares. No smoothing - a single straight-line trend.",
-      "properties": {
-        "model": {
-          "const": "linear",
-          "default": "linear",
-          "title": "Model",
-          "type": "string"
-        },
-        "intercept_settings": {
-          "$ref": "#/$defs/AddInterceptSettings",
-          "default": {
-            "add_intercept": true
-          },
-          "ecoscope:advanced": true,
-          "title": "Add Intercept"
-        }
-      },
-      "title": "Linear Regression",
-      "type": "object"
     }
   },
   "uiSchema": {
@@ -872,6 +786,15 @@
       "ui:order": [
         "scale",
         "max_pixels"
+      ]
+    },
+    "trend_model": {
+      "ui:order": [
+        "model",
+        "intercept_settings",
+        "family_settings",
+        "spline_settings",
+        "mcmc_settings"
       ]
     },
     "ui:order": [

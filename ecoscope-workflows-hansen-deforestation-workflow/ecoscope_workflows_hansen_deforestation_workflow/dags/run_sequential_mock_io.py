@@ -36,8 +36,6 @@ extract_forest_cover_trends = create_func_magicmock(  # 🧪
     anchor="ecoscope.platform.tasks.analysis",  # 🧪
     func_name="extract_forest_cover_trends",  # 🧪
 )  # 🧪
-from ecoscope.platform.tasks.io import persist_df_wrapper as persist_df_wrapper
-from ecoscope.platform.tasks.skip import never as never
 
 create_forest_layers = create_func_magicmock(  # 🧪
     anchor="ecoscope.platform.tasks.analysis",  # 🧪
@@ -52,11 +50,18 @@ from ecoscope.platform.tasks.analysis._trend_analysis import (
 from ecoscope.platform.tasks.analysis._trend_analysis import (
     is_not_gamm_trend_model as is_not_gamm_trend_model,
 )
+from ecoscope.platform.tasks.config import (
+    set_list_of_string_vars as set_list_of_string_vars,
+)
 from ecoscope.platform.tasks.groupby import groupbykey as groupbykey
 from ecoscope.platform.tasks.groupby import (
     groupbykey_passthrough_skip as groupbykey_passthrough_skip,
 )
+from ecoscope.platform.tasks.io import persist_df_wrapper as persist_df_wrapper
 from ecoscope.platform.tasks.io import persist_text as persist_text
+from ecoscope.platform.tasks.results import (
+    create_files_single_view as create_files_single_view,
+)
 from ecoscope.platform.tasks.results import (
     create_map_widget_single_view as create_map_widget_single_view,
 )
@@ -74,6 +79,7 @@ from ecoscope.platform.tasks.results import gather_dashboard as gather_dashboard
 from ecoscope.platform.tasks.results import merge_tile_layers as merge_tile_layers
 from ecoscope.platform.tasks.results import merge_widget_views as merge_widget_views
 from ecoscope.platform.tasks.results import set_base_maps as set_base_maps
+from ecoscope.platform.tasks.skip import never as never
 from ecoscope.platform.tasks.transformation import (
     concat_dataframes as concat_dataframes,
 )
@@ -242,29 +248,6 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             **(params.get("forest_cover_trends") or {}),
         )
         .mapvalues(argnames=["aoi"], argvalues=split_roi_groups)
-    )
-
-    persist_forest_cover_data = (
-        task(persist_df_wrapper)
-        .validate()
-        .set_task_instance_id("persist_forest_cover_data")
-        .handle_errors()
-        .with_tracing()
-        .skipif(
-            conditions=[
-                never,
-            ],
-            unpack_depth=1,
-        )
-        .partial(
-            root_path=os.environ["ECOSCOPE_WORKFLOWS_RESULTS"],
-            columns=None,
-            sanitize=True,
-            filename_prefix="forest_cover",
-            filetypes=["parquet"],
-            **(params.get("persist_forest_cover_data") or {}),
-        )
-        .mapvalues(argnames=["df"], argvalues=forest_cover_trends)
     )
 
     forest_layers = (
@@ -610,29 +593,6 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .mapvalues(argnames=["dfs"], argvalues=trend_predictions_merged)
     )
 
-    persist_trend_data = (
-        task(persist_df_wrapper)
-        .validate()
-        .set_task_instance_id("persist_trend_data")
-        .handle_errors()
-        .with_tracing()
-        .skipif(
-            conditions=[
-                never,
-            ],
-            unpack_depth=1,
-        )
-        .partial(
-            root_path=os.environ["ECOSCOPE_WORKFLOWS_RESULTS"],
-            columns=None,
-            sanitize=True,
-            filename_prefix="trend_predictions",
-            filetypes=["parquet"],
-            **(params.get("persist_trend_data") or {}),
-        )
-        .mapvalues(argnames=["df"], argvalues=trend_predictions_final)
-    )
-
     forest_cover_chart = (
         task(draw_historic_timeseries)
         .validate()
@@ -789,6 +749,101 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .call()
     )
 
+    file_format = (
+        task(set_list_of_string_vars)
+        .validate()
+        .set_task_instance_id("file_format")
+        .handle_errors()
+        .with_tracing()
+        .skipif(
+            conditions=[
+                any_is_empty_df,
+                any_dependency_skipped,
+            ],
+            unpack_depth=1,
+        )
+        .partial(**(params.get("file_format") or {}))
+        .call()
+    )
+
+    persist_forest_cover_data = (
+        task(persist_df_wrapper)
+        .validate()
+        .set_task_instance_id("persist_forest_cover_data")
+        .handle_errors()
+        .with_tracing()
+        .skipif(
+            conditions=[
+                never,
+            ],
+            unpack_depth=1,
+        )
+        .partial(
+            root_path=os.environ["ECOSCOPE_WORKFLOWS_RESULTS"],
+            columns=None,
+            sanitize=True,
+            filename_prefix="forest_cover",
+            filetypes=file_format,
+            **(params.get("persist_forest_cover_data") or {}),
+        )
+        .mapvalues(argnames=["df"], argvalues=forest_cover_trends)
+    )
+
+    persist_trend_data = (
+        task(persist_df_wrapper)
+        .validate()
+        .set_task_instance_id("persist_trend_data")
+        .handle_errors()
+        .with_tracing()
+        .skipif(
+            conditions=[
+                never,
+            ],
+            unpack_depth=1,
+        )
+        .partial(
+            root_path=os.environ["ECOSCOPE_WORKFLOWS_RESULTS"],
+            columns=None,
+            sanitize=True,
+            filename_prefix="trend_predictions",
+            filetypes=file_format,
+            **(params.get("persist_trend_data") or {}),
+        )
+        .mapvalues(argnames=["df"], argvalues=trend_predictions_final)
+    )
+
+    forest_cover_files = (
+        task(create_files_single_view)
+        .validate()
+        .set_task_instance_id("forest_cover_files")
+        .handle_errors()
+        .with_tracing()
+        .skipif(
+            conditions=[
+                never,
+            ],
+            unpack_depth=1,
+        )
+        .partial(**(params.get("forest_cover_files") or {}))
+        .map(argnames=["view", "files"], argvalues=persist_forest_cover_data)
+    )
+
+    trend_files = (
+        task(create_files_single_view)
+        .validate()
+        .set_task_instance_id("trend_files")
+        .handle_errors()
+        .with_tracing()
+        .skipif(
+            conditions=[
+                never,
+            ],
+            unpack_depth=1,
+        )
+        .partial(**(params.get("trend_files") or {}))
+        .map(argnames=["view", "files"], argvalues=persist_trend_data)
+    )
+
     gamm_dashboard = (
         task(gather_dashboard)
         .validate()
@@ -807,6 +862,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             time_range=time_range,
             widgets=[grouped_forest_map, grouped_forest_cover],
             groupers=groupers,
+            files=[forest_cover_files, trend_files],
             **(params.get("gamm_dashboard") or {}),
         )
         .call()

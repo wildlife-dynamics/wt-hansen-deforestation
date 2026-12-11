@@ -27,3 +27,5 @@ map_widget_title:
   var: "Forest Change Map"
 chart_widget_title:
   var: "Forest Cover Trend Chart"
+file_format:
+  vars: ["parquet"]

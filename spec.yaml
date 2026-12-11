@@ -180,6 +180,13 @@ rjsf-overrides:
         tune: null
         chains: 2
         random_seed: null
+    file_format.properties.vars.title: " "
+    file_format.properties.vars.default: ["parquet"]
+    file_format.properties.vars.uniqueItems: true
+    file_format.properties.vars.items.enum: ["csv", "parquet"]
+    file_format.properties.vars.description: >-
+      File formats for the data tables in the Files tab. Parquet is compact and works with
+      Python, R and GIS tools; CSV opens in Excel or Google Sheets.
   uiSchema:
     # Positional, matching roi.config.anyOf (EarthRanger only); ui:label hides
     # the source's heading.
@@ -296,23 +303,6 @@ workflow:
         mapvalues:
           argnames: aoi
           argvalues: ${{ workflow.split_roi_groups.return }}
-
-  - name: ""
-    id: persist_forest_cover_data
-    task: persist_df_wrapper
-    skipif:
-      conditions:
-        - never
-    partial:
-      root_path: ${{ env.ECOSCOPE_WORKFLOWS_RESULTS }}
-      columns: null
-      sanitize: true
-      filename_prefix: forest_cover
-      filetypes:
-        - parquet
-    mapvalues:
-      argnames: df
-      argvalues: ${{ workflow.forest_cover_trends.return }}
 
   - name: ""
     id: forest_layers
@@ -493,23 +483,6 @@ workflow:
           argnames: dfs
           argvalues: ${{ workflow.trend_predictions_merged.return }}
 
-      - name: ""
-        id: persist_trend_data
-        task: persist_df_wrapper
-        skipif:
-          conditions:
-            - never
-        partial:
-          root_path: ${{ env.ECOSCOPE_WORKFLOWS_RESULTS }}
-          columns: null
-          sanitize: true
-          filename_prefix: trend_predictions
-          filetypes:
-            - parquet
-        mapvalues:
-          argnames: df
-          argvalues: ${{ workflow.trend_predictions_final.return }}
-
       - name: Trend Chart
         id: forest_cover_chart
         task: draw_historic_timeseries
@@ -602,6 +575,62 @@ workflow:
     partial:
       widgets: ${{ workflow.forest_cover_widget.return }}
 
+  - name: Download File Format
+    id: file_format
+    task: set_list_of_string_vars
+
+  - name: ""
+    id: persist_forest_cover_data
+    task: persist_df_wrapper
+    skipif:
+      conditions:
+        - never
+    partial:
+      root_path: ${{ env.ECOSCOPE_WORKFLOWS_RESULTS }}
+      columns: null
+      sanitize: true
+      filename_prefix: forest_cover
+      filetypes: ${{ workflow.file_format.return }}
+    mapvalues:
+      argnames: df
+      argvalues: ${{ workflow.forest_cover_trends.return }}
+
+  - name: ""
+    id: persist_trend_data
+    task: persist_df_wrapper
+    skipif:
+      conditions:
+        - never
+    partial:
+      root_path: ${{ env.ECOSCOPE_WORKFLOWS_RESULTS }}
+      columns: null
+      sanitize: true
+      filename_prefix: trend_predictions
+      filetypes: ${{ workflow.file_format.return }}
+    mapvalues:
+      argnames: df
+      argvalues: ${{ workflow.trend_predictions_final.return }}
+
+  - name: ""
+    id: forest_cover_files
+    task: create_files_single_view
+    skipif:
+      conditions:
+        - never
+    map:
+      argnames: [view, files]
+      argvalues: ${{ workflow.persist_forest_cover_data.return }}
+
+  - name: ""
+    id: trend_files
+    task: create_files_single_view
+    skipif:
+      conditions:
+        - never
+    map:
+      argnames: [view, files]
+      argvalues: ${{ workflow.persist_trend_data.return }}
+
   - name: ""
     id: gamm_dashboard
     task: gather_dashboard
@@ -612,3 +641,6 @@ workflow:
         - ${{ workflow.grouped_forest_map.return }}
         - ${{ workflow.grouped_forest_cover.return }}
       groupers: ${{ workflow.groupers.return }}
+      files:
+        - ${{ workflow.forest_cover_files.return }}
+        - ${{ workflow.trend_files.return }}

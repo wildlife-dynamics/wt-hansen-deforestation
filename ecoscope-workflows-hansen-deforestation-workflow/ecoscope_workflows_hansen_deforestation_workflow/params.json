@@ -432,6 +432,23 @@
       ],
       "type": "object",
       "title": ""
+    },
+    "file_format": {
+      "additionalProperties": false,
+      "properties": {
+        "vars": {
+          "items": {
+            "type": "string"
+          },
+          "title": "",
+          "type": "array"
+        }
+      },
+      "required": [
+        "vars"
+      ],
+      "type": "object",
+      "title": "Download File Format"
     }
   },
   "$defs": {
@@ -886,7 +903,8 @@
       "base_map_defs",
       "trend_model",
       "map_widget_title",
-      "chart_widget_title"
+      "chart_widget_title",
+      "file_format"
     ]
   },
   "additionalProperties": false

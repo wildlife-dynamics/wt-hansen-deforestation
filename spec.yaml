@@ -417,7 +417,7 @@ workflow:
             - is_gamm_trend_model
         partial:
           time_column: "year"
-          value_column: "cumsum_loss_pct"
+          value_column: "survival_area"
           model: ${{ workflow.trend_model.return }}
         mapvalues:
           argnames: dataframe
@@ -454,7 +454,7 @@ workflow:
         partial:
           dataframe: ${{ workflow.forest_cover_trends_combined.return }}
           time_column: "year"
-          value_column: "cumsum_loss_pct"
+          value_column: "survival_area"
           model: ${{ workflow.trend_model.return }}
 
       - name: ""
@@ -463,7 +463,7 @@ workflow:
         partial:
           model_params: ${{ workflow.trend_fit_combined.return }}
           time_column: "year"
-          value_column: "cumsum_loss_pct"
+          value_column: "survival_area"
           time_values: null
           include_ci: true
         mapvalues:
@@ -505,7 +505,7 @@ workflow:
             xaxis:
               title: "Year"
             yaxis:
-              title: "Cumulative Forest Loss (% of Original)"
+              title: "Survival Area (acres)"
           upper_lower_band_style:
             mode: lines
             line:

@@ -381,7 +381,7 @@
           "properties": {
             "model": {
               "default": {
-                "model": "gamm",
+                "model": "gam",
                 "family_settings": {
                   "family": "gaussian"
                 },
@@ -724,7 +724,7 @@
         "spline_settings": {
           "$ref": "#/$defs/GammSplineSettings",
           "default": {
-            "degree_of_freedom": 10
+            "degree_of_freedom": 5
           },
           "ecoscope:advanced": true,
           "title": "Spline Shape"
@@ -836,7 +836,7 @@
     "GammSplineSettings": {
       "properties": {
         "degree_of_freedom": {
-          "default": 10,
+          "default": 5,
           "description": "Number of basis functions for the spline. Higher values allow more flexible curves but risk overfitting.",
           "ecoscope:advanced": true,
           "title": "Spline Degrees of Freedom",
@@ -866,7 +866,7 @@
         "spline_settings": {
           "$ref": "#/$defs/GammSplineSettings",
           "default": {
-            "degree_of_freedom": 10
+            "degree_of_freedom": 5
           },
           "ecoscope:advanced": true,
           "title": "Spline Shape"

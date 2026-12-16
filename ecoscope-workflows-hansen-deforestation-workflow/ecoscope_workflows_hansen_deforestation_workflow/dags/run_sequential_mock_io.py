@@ -462,7 +462,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         )
         .partial(
             time_column="year",
-            value_column="cumsum_loss_pct",
+            value_column="survival_area",
             model=trend_model,
             **(params.get("trend_fit") or {}),
         )
@@ -538,7 +538,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .partial(
             dataframe=forest_cover_trends_combined,
             time_column="year",
-            value_column="cumsum_loss_pct",
+            value_column="survival_area",
             model=trend_model,
             **(params.get("trend_fit_combined") or {}),
         )
@@ -561,7 +561,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .partial(
             model_params=trend_fit_combined,
             time_column="year",
-            value_column="cumsum_loss_pct",
+            value_column="survival_area",
             time_values=None,
             include_ci=True,
             **(params.get("trend_predictions_gamm") or {}),
@@ -658,7 +658,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             historic_band_title="Trend Confidence",
             layout_style={
                 "xaxis": {"title": "Year"},
-                "yaxis": {"title": "Cumulative Forest Loss (% of Original)"},
+                "yaxis": {"title": "Survival Area (acres)"},
             },
             upper_lower_band_style={"mode": "lines", "line": {"color": "green"}},
             historic_mean_style=None,

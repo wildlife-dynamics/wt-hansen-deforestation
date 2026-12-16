@@ -107,6 +107,13 @@ rjsf-overrides:
     RemoteFileSpatialFeatures.properties.url.default: ""
     RemoteFileSpatialFeatures.properties.name_column.default: "name"
     RemoteFileSpatialFeatures.properties.layer.type: ["string", "null"]
+    # Spline degrees of freedom 5 (see the model default below for why), set
+    # on the options themselves so it holds after switching models too.
+    GammSplineSettings.properties.degree_of_freedom.default: 5
+    GamTrendModel.properties.spline_settings.default:
+      degree_of_freedom: 5
+    GammTrendModel.properties.spline_settings.default:
+      degree_of_freedom: 5
     # Dropdown of the chosen EarthRanger site's spatial feature groups (resolved by ecoscope-server).
     EarthRangerSpatialFeatures.properties.spatial_features_group_name.ecoscope:transform:
       - transformer: EarthRangerEnumResolver
@@ -152,9 +159,7 @@ rjsf-overrides:
       End year of the analysis. Depends on the Hansen dataset selected
       (e.g. UMD/hansen/global_forest_change_2025_v1_13 covers up to 2025).
 
-    # GAMM by default - its combined-fit random effect gives every region a
-    # more robust estimate than fitting each in isolation (see the module
-    # docstring in ecoscope.platform.tasks.analysis._trend_analysis).
+    # GAM by default.
     #
     # degree_of_freedom lowered from 10 to 5 after testing against real
     # Earth Engine data (6 regions x 9 years, 2015-2023): at 10, the shared
@@ -169,7 +174,7 @@ rjsf-overrides:
     # wt-compiler 0.12 surfaces the task's Field title "Trend Model"; keep the pre-upgrade label.
     Trend Analysis.properties.trend_model.properties.model.title: "Model"
     Trend Analysis.properties.trend_model.properties.model.default:
-      model: "gamm"
+      model: "gam"
       family_settings:
         family: "gaussian"
       spline_settings:
@@ -412,7 +417,7 @@ workflow:
             - is_gamm_trend_model
         partial:
           time_column: "year"
-          value_column: "cumsum_loss_pct"
+          value_column: "survival_area"
           model: ${{ workflow.trend_model.return }}
         mapvalues:
           argnames: dataframe
@@ -449,7 +454,7 @@ workflow:
         partial:
           dataframe: ${{ workflow.forest_cover_trends_combined.return }}
           time_column: "year"
-          value_column: "cumsum_loss_pct"
+          value_column: "survival_area"
           model: ${{ workflow.trend_model.return }}
 
       - name: ""
@@ -458,7 +463,7 @@ workflow:
         partial:
           model_params: ${{ workflow.trend_fit_combined.return }}
           time_column: "year"
-          value_column: "cumsum_loss_pct"
+          value_column: "survival_area"
           time_values: null
           include_ci: true
         mapvalues:
@@ -500,7 +505,7 @@ workflow:
             xaxis:
               title: "Year"
             yaxis:
-              title: "Cumulative Forest Loss (% of Original)"
+              title: "Survival Area (acres)"
           upper_lower_band_style:
             mode: lines
             line:

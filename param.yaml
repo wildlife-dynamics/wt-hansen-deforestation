@@ -20,7 +20,7 @@ tree_cover_threshold:
   var: 60.0
 trend_model:
   model:
-    model: "gamm"
+    model: "gam"
     spline_settings:
       degree_of_freedom: 5
 map_widget_title:

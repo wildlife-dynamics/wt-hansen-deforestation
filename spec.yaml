@@ -152,7 +152,6 @@ rjsf-overrides:
     Dashboard.properties.chart_widget_title.properties.var.default: "Forest Cover Trend Chart"
     Dashboard.properties.chart_widget_title.properties.var.description: "Title displayed on the forest cover trend chart."
 
-    time_range.properties.since.default: "2000-01-01T00:00:00.000Z"
     time_range.properties.since.description: >-
       Start year of the analysis. The Hansen dataset baseline always starts from 2000.
     time_range.properties.until.description: >-
@@ -262,13 +261,17 @@ workflow:
     id: gee_project_name
     task: set_gee_connection
 
-    # The time range is set based on the temporal coverage of the
-    # UMD/hansen/global_forest_change_2025_v1_13 dataset (2000–2025).
   - name: Time Range
     id: time_range
     task: set_time_range
     partial:
       time_format: "%Y"
+      time_range_options:
+        default:
+          type: custom
+          since: '2001-01-01'
+          until: '2026-12-31'
+        alternatives: []
 
   - name: Set Groupers
     id: groupers

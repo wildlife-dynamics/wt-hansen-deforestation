@@ -620,8 +620,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/uri-template-1.3.0-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/uritemplate-4.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/urllib3-2.8.1-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.57.0-pyh53cf698_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.57.0-h5034268_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.58.0-pyh53cf698_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.58.0-h9dd029c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/wayland-protocols-1.50-hd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/webcolors-25.10.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/websocket-client-1.9.2-pyh5ded981_1.conda
@@ -1213,8 +1213,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/uri-template-1.3.0-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/uritemplate-4.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/urllib3-2.8.1-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.57.0-pyh53cf698_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.57.0-h5034268_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.58.0-pyh53cf698_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.58.0-h9dd029c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/webcolors-25.10.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/websocket-client-1.9.2-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/wheel-0.48.0-pyhd8ed1ab_0.conda
@@ -1480,8 +1480,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/uri-template-1.3.0-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/uritemplate-4.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/urllib3-2.8.1-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.57.0-pyh53cf698_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.57.0-h5034268_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.58.0-pyh53cf698_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.58.0-h9dd029c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/webcolors-25.10.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/websocket-client-1.9.2-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/wheel-0.48.0-pyhd8ed1ab_0.conda
@@ -2026,8 +2026,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/uri-template-1.3.0-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/uritemplate-4.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/urllib3-2.8.1-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.57.0-pyh53cf698_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.57.0-h5034268_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.58.0-pyh53cf698_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.58.0-h9dd029c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/webcolors-25.10.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/websocket-client-1.9.2-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/wheel-0.48.0-pyhd8ed1ab_0.conda
@@ -2581,8 +2581,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/uri-template-1.3.0-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/uritemplate-4.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/urllib3-2.8.1-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.57.0-pyhe2676ad_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.57.0-h53d1956_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.58.0-pyhe2676ad_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.58.0-h44c4614_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/webcolors-25.10.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/websocket-client-1.9.2-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/wheel-0.48.0-pyhd8ed1ab_0.conda
@@ -2908,7 +2908,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-unpack-0.7.12-h2d90d6e_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/propcache-0.5.4-py313h6cd9899_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/protobuf-7.35.1-py313h8e0dfa9_7.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/py-rattler-0.30.0-py311hc91d8b8_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/py-rattler-0.30.2-py311hc91d8b8_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pydantic-core-2.50.5-py313ha296275_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/python-3.13.18-hf47f18c_101_cp313.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pyyaml-6.0.5-py313h2af15c8_0.conda
@@ -3019,8 +3019,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/urllib3-2.8.1-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.57.0-pyh53cf698_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.57.0-h5034268_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.58.0-pyh53cf698_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.58.0-h9dd029c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/ecoscope-eda-core-0.2.4-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-contracts-0.3.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-invokers-0.8.0-pyh4616a5c_0.conda
@@ -3067,7 +3067,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/pixi-unpack-0.7.12-h9b2e256_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/propcache-0.5.4-py313h024482b_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/protobuf-7.35.1-py313h83f25d0_7.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/py-rattler-0.30.0-py311h40f29f8_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/py-rattler-0.30.2-py311h40f29f8_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/pydantic-core-2.50.5-py313h568d67c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/python-3.13.18-hd0fdf85_101_cp313.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/pyyaml-6.0.5-py313hd50f550_0.conda
@@ -3179,8 +3179,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/urllib3-2.8.1-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.57.0-pyh53cf698_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.57.0-h5034268_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.58.0-pyh53cf698_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.58.0-h9dd029c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/ecoscope-eda-core-0.2.4-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-contracts-0.3.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-invokers-0.8.0-pyh4616a5c_0.conda
@@ -3282,8 +3282,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/urllib3-2.8.1-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.57.0-pyh53cf698_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.57.0-h5034268_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.58.0-pyh53cf698_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.58.0-h9dd029c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/aiohttp-3.14.5-py313h4555ddc_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/bzip2-1.0.8-h374f1ed_10.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/c-ares-1.34.9-had63097_0.conda
@@ -3316,7 +3316,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/pixi-unpack-0.7.12-he0dfcaf_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/propcache-0.5.4-py313h9967e5f_3.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/protobuf-7.35.1-py313h2eb2fa2_7.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-64/py-rattler-0.30.0-py311he52214c_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-64/py-rattler-0.30.2-py311he52214c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/pydantic-core-2.50.5-py313hfadb64b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/python-3.13.18-hb2b8c3f_101_cp313.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/pyyaml-6.0.5-py313ha7b8b7d_0.conda
@@ -3435,8 +3435,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/urllib3-2.8.1-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.57.0-pyh53cf698_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.57.0-h5034268_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.58.0-pyh53cf698_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.58.0-h9dd029c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/aiohttp-3.14.5-py313h0984dbd_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/bzip2-1.0.8-h4e30115_10.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/c-ares-1.34.9-h74c22ad_0.conda
@@ -3468,7 +3468,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-unpack-0.7.12-h531ad74_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/propcache-0.5.4-py313h8c536fb_3.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/protobuf-7.35.1-py313h8af3407_7.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/py-rattler-0.30.0-py311h10e65d4_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/py-rattler-0.30.2-py311h10e65d4_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pydantic-core-2.50.5-py313heb56b3c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/python-3.13.18-h7ab1b9b_101_cp313.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pyyaml-6.0.5-py313ha53d47b_0.conda
@@ -3586,8 +3586,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/urllib3-2.8.1-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.57.0-pyhe2676ad_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.57.0-h53d1956_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.58.0-pyhe2676ad_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.58.0-h44c4614_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/aiohttp-3.14.5-py313h868807b_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/bzip2-1.0.8-h0ad9c76_10.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/c-ares-1.34.9-h6a83c73_0.conda
@@ -3617,7 +3617,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-unpack-0.7.12-h18a1a76_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/propcache-0.5.4-py313hd650c13_3.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/protobuf-7.35.1-py313hbd7f0ca_7.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/py-rattler-0.30.0-py311h5fa805c_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/py-rattler-0.30.2-py311h5fa805c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pydantic-core-2.50.5-py313h2580140_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/python-3.13.18-h749f706_101_cp313.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pyyaml-6.0.5-py313h4a9cc31_0.conda
@@ -3767,7 +3767,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/propcache-0.5.4-py313h6cd9899_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/protobuf-7.35.1-py313h8e0dfa9_7.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pthread-stubs-0.4-h7cc23a3_1004.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/py-rattler-0.30.0-py311hc91d8b8_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/py-rattler-0.30.2-py311hc91d8b8_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pyarrow-26.0.1-py313h78bf25f_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pyarrow-core-26.0.1-py313hcba6aca_1_cpu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pydantic-core-2.50.5-py313ha296275_0.conda
@@ -3906,8 +3906,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/urllib3-2.8.1-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.57.0-pyh53cf698_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.57.0-h5034268_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.58.0-pyh53cf698_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.58.0-h9dd029c_0.conda
       - conda: https://conda.anaconda.org/microsoft/linux-64/playwright-1.55.0-py313_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/ecoscope-eda-core-0.2.4-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-contracts-0.3.0-pyh4616a5c_0.conda
@@ -4032,7 +4032,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/propcache-0.5.4-py313h024482b_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/protobuf-7.35.1-py313h83f25d0_7.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/pthread-stubs-0.4-h5bc82ec_1004.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/py-rattler-0.30.0-py311h40f29f8_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/py-rattler-0.30.2-py311h40f29f8_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/pyarrow-26.0.1-py313h1258fbd_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/pyarrow-core-26.0.1-py313h66f5eb6_1_cpu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/pydantic-core-2.50.5-py313h568d67c_0.conda
@@ -4172,8 +4172,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/urllib3-2.8.1-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.57.0-pyh53cf698_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.57.0-h5034268_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.58.0-pyh53cf698_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.58.0-h9dd029c_0.conda
       - conda: https://conda.anaconda.org/microsoft/linux-aarch64/playwright-1.55.0-py313_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/ecoscope-eda-core-0.2.4-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-contracts-0.3.0-pyh4616a5c_0.conda
@@ -4292,8 +4292,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/urllib3-2.8.1-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.57.0-pyh53cf698_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.57.0-h5034268_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.58.0-pyh53cf698_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.58.0-h9dd029c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/_openmp_mutex-4.5-8_kmp_llvm.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/aiohttp-3.14.5-py313h4555ddc_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/aws-c-auth-1.1.0-h1759b57_1.conda
@@ -4405,7 +4405,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/propcache-0.5.4-py313h9967e5f_3.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/protobuf-7.35.1-py313h2eb2fa2_7.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/pthread-stubs-0.4-hd115831_1004.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-64/py-rattler-0.30.0-py311he52214c_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-64/py-rattler-0.30.2-py311he52214c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/pyarrow-26.0.1-py313habf4b1d_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/pyarrow-core-26.0.1-py313h345cca6_1_cpu.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/pydantic-core-2.50.5-py313hfadb64b_0.conda
@@ -4553,8 +4553,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/urllib3-2.8.1-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.57.0-pyh53cf698_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.57.0-h5034268_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.58.0-pyh53cf698_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.58.0-h9dd029c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/_openmp_mutex-4.5-8_kmp_llvm.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/aiohttp-3.14.5-py313h0984dbd_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/aws-c-auth-1.1.0-hcc7bc54_1.conda
@@ -4665,7 +4665,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/propcache-0.5.4-py313h8c536fb_3.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/protobuf-7.35.1-py313h8af3407_7.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pthread-stubs-0.4-hb001647_1004.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/py-rattler-0.30.0-py311h10e65d4_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/py-rattler-0.30.2-py311h10e65d4_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pyarrow-26.0.1-py313h39782a4_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pyarrow-core-26.0.1-py313ha5d34ea_1_cpu.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pydantic-core-2.50.5-py313heb56b3c_0.conda
@@ -4812,8 +4812,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/urllib3-2.8.1-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.57.0-pyhe2676ad_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.57.0-h53d1956_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.58.0-pyhe2676ad_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.58.0-h44c4614_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/aiohttp-3.14.5-py313h868807b_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/aws-c-auth-1.1.0-h3e8df94_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/aws-c-cal-1.0.0-hd4bb2b8_2.conda
@@ -4913,7 +4913,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/prometheus-cpp-1.3.0-hd90327e_2.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/propcache-0.5.4-py313hd650c13_3.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/protobuf-7.35.1-py313hbd7f0ca_7.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/py-rattler-0.30.0-py311h5fa805c_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/py-rattler-0.30.2-py311h5fa805c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pyarrow-26.0.1-py313hfa70ccb_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pyarrow-core-26.0.1-py313hd34967e_1_cpu.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pydantic-core-2.50.5-py313h2580140_0.conda
@@ -10181,10 +10181,10 @@ packages:
     - pulseaudio-client >=17.0,<17.1.0a0
   size: 754544
   timestamp: 1790788151618
-- conda: https://conda.anaconda.org/conda-forge/linux-64/py-rattler-0.30.0-py311hc91d8b8_0.conda
+- conda: https://conda.anaconda.org/conda-forge/linux-64/py-rattler-0.30.2-py311hc91d8b8_0.conda
   noarch: python
-  sha256: 0216707c8279c7a13f0b55dd92b2475fe7bab095385122553a66b0f131489e48
-  md5: 276dcf87db37e9946e374dc7b3c18c48
+  sha256: 82036c67d7b4c8838876cb968fdcf6fe6e5a1db8281619eccb84480d3bf2b562
+  md5: 4d61436127167cd370556160e15f9ed4
   depends:
   - python
   - __glibc >=2.17,<3.0.a0
@@ -10198,10 +10198,9 @@ packages:
     networkx:
     - networkx
   license: BSD-3-Clause
-  license_family: BSD
   run_exports: {}
-  size: 15972407
-  timestamp: 1796915315476
+  size: 15023020
+  timestamp: 1797435548282
 - conda: https://conda.anaconda.org/conda-forge/linux-64/pyarrow-23.0.1-py312h7900ff3_1.conda
   sha256: 0ec3a59ccd17bc3d2f160ccbdd4dc53c8f6f0853297cf928fa1555f081dc25ca
   md5: b4d0210688fa2fb78a8d27e4689be457
@@ -16371,10 +16370,10 @@ packages:
     - pulseaudio-client >=17.0,<17.1.0a0
   size: 760413
   timestamp: 1790788142404
-- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/py-rattler-0.30.0-py311h40f29f8_0.conda
+- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/py-rattler-0.30.2-py311h40f29f8_0.conda
   noarch: python
-  sha256: ff1dc537b7aa0f471e96716727efa9d4dc2c20cea076f088c1ddb1bce158f556
-  md5: 60d5230b5e84f504d48e9947c1df9206
+  sha256: 2ff1ad0abd314daf265a7f72c4f7e1074908cb6fee921f95065f1ff33694d3e3
+  md5: 3e5a9e158516aaf0564926184f7140dd
   depends:
   - python
   - libgcc >=15
@@ -16387,10 +16386,9 @@ packages:
     networkx:
     - networkx
   license: BSD-3-Clause
-  license_family: BSD
   run_exports: {}
-  size: 15570863
-  timestamp: 1796915308728
+  size: 14579041
+  timestamp: 1797435550545
 - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/pyarrow-23.0.1-py312h8025657_1.conda
   sha256: 7db969d1e4cf641854169e4a236a97bc23e0c19b413978029b6638dd67e46c99
   md5: bfe28a949dd2c3bcc9d4baab62c9d0bd
@@ -21643,9 +21641,9 @@ packages:
   run_exports: {}
   size: 114813
   timestamp: 1797321351617
-- conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.57.0-pyh53cf698_0.conda
-  sha256: 0ce5e9662088455a8a180a63d8d8bb7ff40e087fe6449695bf9d9605013a68f2
-  md5: 4d016dc52abbd86834ce82f8c29a239a
+- conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.58.0-pyh53cf698_0.conda
+  sha256: 40f0f1aa0ba8ef1c5956a5f1261c6e2ef95b566ed4532fc3d1d53556219ab7a3
+  md5: 63b4d93a670c49acc8d56f13d60bfc26
   depends:
   - __unix
   - click >=7.0
@@ -21654,11 +21652,11 @@ packages:
   - python
   license: BSD-3-Clause
   run_exports: {}
-  size: 64776
-  timestamp: 1797333750517
-- conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.57.0-pyhe2676ad_0.conda
-  sha256: 24863bfb939a2ccc18a90bd67bd8a042fccc301d9efd0b6fd54702715d4f2b93
-  md5: a0b3d463e4b83f439509e1d7c4cb275a
+  size: 64832
+  timestamp: 1797425045367
+- conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.58.0-pyhe2676ad_0.conda
+  sha256: 3558f0e964679899bdb9c6e541199bcb11d334c4010de31e98be234f9fc464cb
+  md5: 29b3c1baf76fa5b747bfd78cd2656fcd
   depends:
   - __win
   - click >=7.0
@@ -21667,30 +21665,14 @@ packages:
   - python
   license: BSD-3-Clause
   run_exports: {}
-  size: 63892
-  timestamp: 1797333756791
-- conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.57.0-h5034268_0.conda
-  sha256: de24b1e7c6b758a66e1074aa2541fa22a905211a6c3af18f060119abc2374eb9
-  md5: 5077ba9c0fd0450984be0307ed8a1bfe
-  depends:
-  - __unix
-  - uvicorn ==0.57.0 pyh53cf698_0
-  - websockets >=13.0
-  - httptools >=0.8.0
-  - watchfiles >=0.20
-  - python-dotenv >=0.13
-  - pyyaml >=5.1
-  - uvloop >=0.15.1
-  license: BSD-3-Clause
-  run_exports: {}
-  size: 4334
-  timestamp: 1797333750517
-- conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.57.0-h53d1956_0.conda
-  sha256: f288d5aefa54a542e34a61449f0382f80e7385701dd29e05d576987ca7ccead0
-  md5: 72fbbc1c678c6f1e5a67a6422e420398
+  size: 63933
+  timestamp: 1797425049215
+- conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.58.0-h44c4614_0.conda
+  sha256: a7c64cfab0884341b9fcad14a204644925025d25053f17a05e52c11da683730b
+  md5: 83dc6a9c1c946ca4ba39399620dc48a1
   depends:
   - __win
-  - uvicorn ==0.57.0 pyhe2676ad_0
+  - uvicorn ==0.58.0 pyhe2676ad_0
   - websockets >=13.0
   - httptools >=0.8.0
   - watchfiles >=0.20
@@ -21699,8 +21681,24 @@ packages:
   - colorama >=0.4
   license: BSD-3-Clause
   run_exports: {}
-  size: 4388
-  timestamp: 1797333756791
+  size: 4391
+  timestamp: 1797425049215
+- conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.58.0-h9dd029c_0.conda
+  sha256: ca38c25dc2bf991c806fc329423c8b2905dd28595b4056061e339de5cbbb0abe
+  md5: 663cdd8c89e4f7282afef76f27581814
+  depends:
+  - __unix
+  - uvicorn ==0.58.0 pyh53cf698_0
+  - websockets >=13.0
+  - httptools >=0.8.0
+  - watchfiles >=0.20
+  - python-dotenv >=0.13
+  - pyyaml >=5.1
+  - uvloop >=0.15.1
+  license: BSD-3-Clause
+  run_exports: {}
+  size: 4328
+  timestamp: 1797425045367
 - conda: https://conda.anaconda.org/conda-forge/noarch/wayland-protocols-1.50-hd8ed1ab_0.conda
   sha256: 9061869103bf527526ccecfb217f0b9b553104fd6aee0fb91cafcd6ef6a5ff8f
   md5: 3547b98a72ddcfd78eb6b83744f6ad10
@@ -26208,10 +26206,10 @@ packages:
   run_exports: {}
   size: 9640
   timestamp: 1788382451919
-- conda: https://conda.anaconda.org/conda-forge/osx-64/py-rattler-0.30.0-py311he52214c_0.conda
+- conda: https://conda.anaconda.org/conda-forge/osx-64/py-rattler-0.30.2-py311he52214c_0.conda
   noarch: python
-  sha256: 84b8f5414857afa4b69ea2485802870d332cbcad4e75a2dfc01589296c5516be
-  md5: cf2482f5836a88b7173e9f0d4555145b
+  sha256: ce79ec474350e5a63beb3f245cb56ed369fe6d038461b9ae656e4be6a396de7c
+  md5: 967ae9ef10de1f4017ef11075705ac60
   depends:
   - python
   - __osx >=11.0
@@ -26223,10 +26221,9 @@ packages:
     networkx:
     - networkx
   license: BSD-3-Clause
-  license_family: BSD
   run_exports: {}
-  size: 15574228
-  timestamp: 1796915374706
+  size: 14614003
+  timestamp: 1797435708203
 - conda: https://conda.anaconda.org/conda-forge/osx-64/pyarrow-23.0.1-py312hb401068_1.conda
   sha256: d98c9f0c8e21fe568d6223720dab577d5a79a5f133a81d7a168864c86e9327c4
   md5: 30d855f9e994332a6942d67f3206c315
@@ -31922,10 +31919,10 @@ packages:
     - pugixml >=1.15,<1.16.0a0
   size: 94145
   timestamp: 1797269337264
-- conda: https://conda.anaconda.org/conda-forge/osx-arm64/py-rattler-0.30.0-py311h10e65d4_0.conda
+- conda: https://conda.anaconda.org/conda-forge/osx-arm64/py-rattler-0.30.2-py311h10e65d4_0.conda
   noarch: python
-  sha256: 3f98c0a305fb0787a94c5284a4336a006fceb4c8b38b01e96248834b7a5e37bf
-  md5: cb57d2f9caa9010b564f9f1f308d3c1f
+  sha256: 4ef58bf72db8752f456989ca0572accdc112aaf3a6c6c0ef47df36ffdcbf3bb7
+  md5: 7c616d0e70689e50b986c43e75ff0f88
   depends:
   - python
   - __osx >=11.0
@@ -31937,10 +31934,9 @@ packages:
     networkx:
     - networkx
   license: BSD-3-Clause
-  license_family: BSD
   run_exports: {}
-  size: 14053972
-  timestamp: 1796915320021
+  size: 13174574
+  timestamp: 1797435588553
 - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pyarrow-23.0.1-py312h1f38498_1.conda
   sha256: c8d556a54f1ad08c10361c4733c9386f3f447276460b9a4860b175157b2b980e
   md5: dac8a64f46718c8f3577d5442465f12a
@@ -37157,10 +37153,10 @@ packages:
   run_exports: {}
   size: 10612
   timestamp: 1788382011501
-- conda: https://conda.anaconda.org/conda-forge/win-64/py-rattler-0.30.0-py311h5fa805c_0.conda
+- conda: https://conda.anaconda.org/conda-forge/win-64/py-rattler-0.30.2-py311h5fa805c_0.conda
   noarch: python
-  sha256: 02f07b08ec4abc6cdbd478976fb6094ea5b55618ac4d7c8d3ac470e8366fc5ab
-  md5: a9650b6865d45d59f9ff013d69b8100f
+  sha256: 3e8be358530b3e404767ea052c99ebd8e8570623ec4e01ec2af0af31b3648072
+  md5: 63ca23d45103dd1e4894fc93e20976a3
   depends:
   - python
   - vc >=14.3,<15
@@ -37172,10 +37168,9 @@ packages:
     networkx:
     - networkx
   license: BSD-3-Clause
-  license_family: BSD
   run_exports: {}
-  size: 17564822
-  timestamp: 1796915296032
+  size: 16260879
+  timestamp: 1797435557261
 - conda: https://conda.anaconda.org/conda-forge/win-64/pyarrow-23.0.1-py312h2e8e312_1.conda
   sha256: 829a5e339129e31aad785fd758ec8a0240027cd7d6f7bae919d743ec112dff4b
   md5: dd3dcd6f1ee9cba1339bced7b7e9cbb2

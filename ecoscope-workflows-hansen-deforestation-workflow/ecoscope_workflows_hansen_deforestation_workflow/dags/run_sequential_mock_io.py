@@ -63,7 +63,7 @@ from ecoscope.platform.tasks.results import (
     create_files_single_view as create_files_single_view,
 )
 from ecoscope.platform.tasks.results import (
-    create_map_widget_single_view as create_map_widget_single_view,
+    create_map_v2_widget_single_view as create_map_v2_widget_single_view,
 )
 from ecoscope.platform.tasks.results import (
     create_plot_widget_single_view as create_plot_widget_single_view,
@@ -389,7 +389,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .partial(
             title=None,
             static=False,
-            output_type="html",
+            output_type="json",
             max_zoom=20,
             view_state=None,
             legend_style=None,
@@ -401,30 +401,6 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
     )
 
     del combined_forest_map_layers
-
-    persist_forest_map = (
-        task(persist_text)
-        .validate()
-        .set_task_instance_id("persist_forest_map")
-        .handle_errors()
-        .skipif(
-            conditions=[
-                any_is_empty_df,
-                any_dependency_skipped,
-            ],
-            unpack_depth=1,
-        )
-        .with_tracing()
-        .partial(
-            root_path=os.environ["ECOSCOPE_WORKFLOWS_RESULTS"],
-            filename_suffix="map",
-            text=forest_map,
-            **(params.get("persist_forest_map") or {}),
-        )
-        .mapvalues(argnames=["text"], argvalues=forest_map)
-    )
-
-    del forest_map
 
     trend_model = (
         task(set_trend_model)
@@ -710,7 +686,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
     )
 
     forest_map_widget = (
-        task(create_map_widget_single_view)
+        task(create_map_v2_widget_single_view)
         .validate()
         .set_task_instance_id("forest_map_widget")
         .handle_errors()
@@ -722,10 +698,10 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         )
         .with_tracing()
         .partial(title=map_widget_title, **(params.get("forest_map_widget") or {}))
-        .map(argnames=["view", "data"], argvalues=persist_forest_map)
+        .map(argnames=["view", "data"], argvalues=forest_map)
     )
 
-    del persist_forest_map, map_widget_title
+    del forest_map, map_widget_title
 
     grouped_forest_map = (
         task(merge_widget_views)

@@ -63,7 +63,7 @@ from ecoscope.platform.tasks.results import (
     create_files_single_view as create_files_single_view,
 )
 from ecoscope.platform.tasks.results import (
-    create_map_widget_single_view as create_map_widget_single_view,
+    create_map_v2_widget_single_view as create_map_v2_widget_single_view,
 )
 from ecoscope.platform.tasks.results import (
     create_plot_widget_single_view as create_plot_widget_single_view,
@@ -96,7 +96,6 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .validate()
         .set_task_instance_id("workflow_details")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 any_is_empty_df,
@@ -104,6 +103,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(**(params.get("workflow_details") or {}))
         .call()
     )
@@ -113,7 +113,6 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .validate()
         .set_task_instance_id("gee_project_name")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 any_is_empty_df,
@@ -121,6 +120,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(**(params.get("gee_project_name") or {}))
         .call()
     )
@@ -130,7 +130,6 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .validate()
         .set_task_instance_id("time_range")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 any_is_empty_df,
@@ -138,6 +137,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(time_format="%Y", **(params.get("time_range") or {}))
         .call()
     )
@@ -147,7 +147,6 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .validate()
         .set_task_instance_id("groupers")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 any_is_empty_df,
@@ -155,6 +154,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(**(params.get("groupers") or {}))
         .call()
     )
@@ -164,7 +164,6 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         # 🧪 validation omitted for mocked IO task (returns pre-loaded example data)
         .set_task_instance_id("roi")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 any_is_empty_df,
@@ -172,6 +171,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(**(params.get("roi") or {}))
         .call()
     )
@@ -181,7 +181,6 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .validate()
         .set_task_instance_id("split_roi_groups")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 any_is_empty_df,
@@ -189,16 +188,18 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(df=roi, groupers=groupers, **(params.get("split_roi_groups") or {}))
         .call()
     )
+
+    del roi
 
     hansen_image = (
         task(set_string_var)
         .validate()
         .set_task_instance_id("hansen_image")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 any_is_empty_df,
@@ -206,6 +207,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(**(params.get("hansen_image") or {}))
         .call()
     )
@@ -215,7 +217,6 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .validate()
         .set_task_instance_id("tree_cover_threshold")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 any_is_empty_df,
@@ -223,6 +224,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(**(params.get("tree_cover_threshold") or {}))
         .call()
     )
@@ -232,7 +234,6 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         # 🧪 validation omitted for mocked IO task (returns pre-loaded example data)
         .set_task_instance_id("forest_cover_trends")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 any_is_empty_df,
@@ -240,6 +241,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(
             client=gee_project_name,
             time_range=time_range,
@@ -255,7 +257,6 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         # 🧪 validation omitted for mocked IO task (returns pre-loaded example data)
         .set_task_instance_id("forest_layers")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 any_is_empty_df,
@@ -263,6 +264,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(
             client=gee_project_name,
             time_range=time_range,
@@ -274,12 +276,13 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .mapvalues(argnames=["aoi"], argvalues=split_roi_groups)
     )
 
+    del gee_project_name, hansen_image, tree_cover_threshold
+
     base_map_defs = (
         task(set_base_maps)
         .validate()
         .set_task_instance_id("base_map_defs")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 any_is_empty_df,
@@ -287,6 +290,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(**(params.get("base_map_defs") or {}))
         .call()
     )
@@ -296,7 +300,6 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .validate()
         .set_task_instance_id("merged_forest_layers")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 any_is_empty_df,
@@ -304,18 +307,20 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(
             base_layers=base_map_defs, **(params.get("merged_forest_layers") or {})
         )
         .mapvalues(argnames=["overlay"], argvalues=forest_layers)
     )
 
+    del forest_layers, base_map_defs
+
     roi_layer = (
         task(create_polygon_layer_pydeck)
         .validate()
         .set_task_instance_id("roi_layer")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 any_is_empty_df,
@@ -323,6 +328,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(
             data_url=None,
             layer_style={
@@ -343,12 +349,13 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .mapvalues(argnames=["geodataframe"], argvalues=split_roi_groups)
     )
 
+    del split_roi_groups
+
     combined_forest_map_layers = (
         task(groupbykey)
         .validate()
         .set_task_instance_id("combined_forest_map_layers")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 any_is_empty_df,
@@ -356,6 +363,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(
             iterables=[merged_forest_layers, roi_layer],
             **(params.get("combined_forest_map_layers") or {}),
@@ -363,12 +371,13 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .call()
     )
 
+    del merged_forest_layers, roi_layer
+
     forest_map = (
         task(draw_map)
         .validate()
         .set_task_instance_id("forest_map")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 any_is_empty_df,
@@ -376,10 +385,11 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(
             title=None,
             static=False,
-            output_type="html",
+            output_type="json",
             max_zoom=20,
             view_state=None,
             legend_style=None,
@@ -390,34 +400,13 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         )
     )
 
-    persist_forest_map = (
-        task(persist_text)
-        .validate()
-        .set_task_instance_id("persist_forest_map")
-        .handle_errors()
-        .with_tracing()
-        .skipif(
-            conditions=[
-                any_is_empty_df,
-                any_dependency_skipped,
-            ],
-            unpack_depth=1,
-        )
-        .partial(
-            root_path=os.environ["ECOSCOPE_WORKFLOWS_RESULTS"],
-            filename_suffix="map",
-            text=forest_map,
-            **(params.get("persist_forest_map") or {}),
-        )
-        .mapvalues(argnames=["text"], argvalues=forest_map)
-    )
+    del combined_forest_map_layers
 
     trend_model = (
         task(set_trend_model)
         .validate()
         .set_task_instance_id("trend_model")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 any_is_empty_df,
@@ -425,6 +414,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(**(params.get("trend_model") or {}))
         .call()
     )
@@ -434,7 +424,6 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .validate()
         .set_task_instance_id("trend_fit")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 any_is_empty_df,
@@ -443,6 +432,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(
             time_column="year",
             value_column="survival_area",
@@ -457,7 +447,6 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .validate()
         .set_task_instance_id("trend_predictions")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 any_is_empty_df,
@@ -465,6 +454,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(
             time_column="time",
             value_column="value",
@@ -475,12 +465,13 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .mapvalues(argnames=["model_params"], argvalues=trend_fit)
     )
 
+    del trend_fit
+
     forest_cover_trends_combined = (
         task(concat_dataframes)
         .validate()
         .set_task_instance_id("forest_cover_trends_combined")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 any_is_empty_df,
@@ -488,6 +479,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(
             dfs=forest_cover_trends,
             ensure_columns=[
@@ -509,7 +501,6 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .validate()
         .set_task_instance_id("trend_fit_combined")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 any_is_empty_df,
@@ -518,6 +509,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(
             dataframe=forest_cover_trends_combined,
             time_column="year",
@@ -528,12 +520,13 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .call()
     )
 
+    del trend_model, forest_cover_trends_combined
+
     trend_predictions_gamm = (
         task(predict_trend_model)
         .validate()
         .set_task_instance_id("trend_predictions_gamm")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 any_is_empty_df,
@@ -541,6 +534,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(
             model_params=trend_fit_combined,
             time_column="year",
@@ -552,12 +546,13 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .mapvalues(argnames=["dataframe"], argvalues=forest_cover_trends)
     )
 
+    del trend_fit_combined
+
     trend_predictions_merged = (
         task(groupbykey_passthrough_skip)
         .validate()
         .set_task_instance_id("trend_predictions_merged")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 any_is_empty_df,
@@ -565,6 +560,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(
             iterables=[trend_predictions, trend_predictions_gamm],
             **(params.get("trend_predictions_merged") or {}),
@@ -572,12 +568,13 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .call()
     )
 
+    del trend_predictions, trend_predictions_gamm
+
     trend_predictions_final = (
         task(concat_dataframes)
         .validate()
         .set_task_instance_id("trend_predictions_final")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 any_is_empty_df,
@@ -585,6 +582,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(
             ensure_columns=[],
             reset_index=True,
@@ -593,12 +591,13 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .mapvalues(argnames=["dfs"], argvalues=trend_predictions_merged)
     )
 
+    del trend_predictions_merged
+
     forest_cover_chart = (
         task(draw_historic_timeseries)
         .validate()
         .set_task_instance_id("forest_cover_chart")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 any_is_empty_df,
@@ -606,6 +605,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(
             output_type="html",
             current_value_column="y",
@@ -633,7 +633,6 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .validate()
         .set_task_instance_id("persist_forest_cover")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 any_is_empty_df,
@@ -641,6 +640,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(
             root_path=os.environ["ECOSCOPE_WORKFLOWS_RESULTS"],
             text=forest_cover_chart,
@@ -649,12 +649,13 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .mapvalues(argnames=["text"], argvalues=forest_cover_chart)
     )
 
+    del forest_cover_chart
+
     map_widget_title = (
         task(set_string_var)
         .validate()
         .set_task_instance_id("map_widget_title")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 any_is_empty_df,
@@ -662,6 +663,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(**(params.get("map_widget_title") or {}))
         .call()
     )
@@ -671,7 +673,6 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .validate()
         .set_task_instance_id("chart_widget_title")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 any_is_empty_df,
@@ -679,82 +680,90 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(**(params.get("chart_widget_title") or {}))
         .call()
     )
 
     forest_map_widget = (
-        task(create_map_widget_single_view)
+        task(create_map_v2_widget_single_view)
         .validate()
         .set_task_instance_id("forest_map_widget")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 never,
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(title=map_widget_title, **(params.get("forest_map_widget") or {}))
-        .map(argnames=["view", "data"], argvalues=persist_forest_map)
+        .map(argnames=["view", "data"], argvalues=forest_map)
     )
+
+    del forest_map, map_widget_title
 
     grouped_forest_map = (
         task(merge_widget_views)
         .validate()
         .set_task_instance_id("grouped_forest_map")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 never,
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(widgets=forest_map_widget, **(params.get("grouped_forest_map") or {}))
         .call()
     )
+
+    del forest_map_widget
 
     forest_cover_widget = (
         task(create_plot_widget_single_view)
         .validate()
         .set_task_instance_id("forest_cover_widget")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 never,
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(title=chart_widget_title, **(params.get("forest_cover_widget") or {}))
         .map(argnames=["view", "data"], argvalues=persist_forest_cover)
     )
+
+    del persist_forest_cover, chart_widget_title
 
     grouped_forest_cover = (
         task(merge_widget_views)
         .validate()
         .set_task_instance_id("grouped_forest_cover")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 never,
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(
             widgets=forest_cover_widget, **(params.get("grouped_forest_cover") or {})
         )
         .call()
     )
 
+    del forest_cover_widget
+
     file_format = (
         task(set_list_of_string_vars)
         .validate()
         .set_task_instance_id("file_format")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 any_is_empty_df,
@@ -762,6 +771,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(**(params.get("file_format") or {}))
         .call()
     )
@@ -771,13 +781,13 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .validate()
         .set_task_instance_id("persist_forest_cover_data")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 never,
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(
             root_path=os.environ["ECOSCOPE_WORKFLOWS_RESULTS"],
             columns=None,
@@ -789,18 +799,20 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .mapvalues(argnames=["df"], argvalues=forest_cover_trends)
     )
 
+    del forest_cover_trends
+
     persist_trend_data = (
         task(persist_df_wrapper)
         .validate()
         .set_task_instance_id("persist_trend_data")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 never,
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(
             root_path=os.environ["ECOSCOPE_WORKFLOWS_RESULTS"],
             columns=None,
@@ -812,44 +824,49 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .mapvalues(argnames=["df"], argvalues=trend_predictions_final)
     )
 
+    del trend_predictions_final, file_format
+
     forest_cover_files = (
         task(create_files_single_view)
         .validate()
         .set_task_instance_id("forest_cover_files")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 never,
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(**(params.get("forest_cover_files") or {}))
         .map(argnames=["view", "files"], argvalues=persist_forest_cover_data)
     )
+
+    del persist_forest_cover_data
 
     trend_files = (
         task(create_files_single_view)
         .validate()
         .set_task_instance_id("trend_files")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 never,
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(**(params.get("trend_files") or {}))
         .map(argnames=["view", "files"], argvalues=persist_trend_data)
     )
+
+    del persist_trend_data
 
     gamm_dashboard = (
         task(gather_dashboard)
         .validate()
         .set_task_instance_id("gamm_dashboard")
         .handle_errors()
-        .with_tracing()
         .skipif(
             conditions=[
                 any_is_empty_df,
@@ -857,6 +874,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             ],
             unpack_depth=1,
         )
+        .with_tracing()
         .partial(
             details=workflow_details,
             time_range=time_range,
@@ -866,6 +884,16 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             **(params.get("gamm_dashboard") or {}),
         )
         .call()
+    )
+
+    del (
+        workflow_details,
+        time_range,
+        groupers,
+        grouped_forest_map,
+        grouped_forest_cover,
+        forest_cover_files,
+        trend_files,
     )
 
     return gamm_dashboard

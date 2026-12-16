@@ -50,11 +50,11 @@ metadata:
 
 requirements:
   - name: ecoscope-platform
-    version: ">=2.45.0,<3.0.0"
+    version: ">=2.49.0,<3.0.0"
     channel: https://repo.prefix.dev/ecoscope-workflows/
 
   - name: ecoscope-workflows-ext-custom
-    version: ">=0.3.2"
+    version: ">=0.3.8"
     channel: https://repo.prefix.dev/ecoscope-workflows-custom/
 
   - name: pydeck
@@ -369,24 +369,13 @@ workflow:
     partial:
       title: null
       static: false
-      output_type: "html"
+      output_type: "json"
       max_zoom: 20
       view_state: null
       legend_style: null
     mapvalues:
       argnames: [tile_layers, geo_layers]
       argvalues: ${{ workflow.combined_forest_map_layers.return }}
-
-  - name: ""
-    id: persist_forest_map
-    task: persist_text
-    partial:
-      root_path: ${{ env.ECOSCOPE_WORKFLOWS_RESULTS }}
-      filename_suffix: map
-      text: ${{ workflow.forest_map.return }}
-    mapvalues:
-      argnames: text
-      argvalues: ${{ workflow.forest_map.return }}
 
   - title: Trend Analysis
     type: task-group
@@ -540,7 +529,7 @@ workflow:
 
   - name: ""
     id: forest_map_widget
-    task: create_map_widget_single_view
+    task: create_map_v2_widget_single_view
     skipif:
       conditions:
         - never
@@ -548,7 +537,7 @@ workflow:
       title: ${{ workflow.map_widget_title.return }}
     map:
       argnames: [view, data]
-      argvalues: ${{ workflow.persist_forest_map.return }}
+      argvalues: ${{ workflow.forest_map.return }}
 
   - name: ""
     id: grouped_forest_map

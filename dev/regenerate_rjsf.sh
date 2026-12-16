@@ -31,29 +31,59 @@ echo ""
 echo "2/2: Building rjsf.json from the registry dump + spec.yaml..."
 pixi run --manifest-path pixi.toml python -c "
 import json
-from pathlib import Path
-
 import ruamel.yaml
 
 from wt_contracts.registry import RegistryOutput
+from wt_compiler.spec import KnownTask, Spec, TaskTag, known_tasks
 from wt_compiler.compiler import DagCompiler
-from wt_compiler.discovery import _registry_output_to_known_tasks
-from wt_compiler.spec import Spec, known_tasks
 
-registry_output = RegistryOutput.model_validate_json(Path('$REGISTRY_JSON').read_text())
+# --- Step 1: populate known_tasks from the registry dump ---
+with open('$REGISTRY_JSON') as f:
+    registry_output = RegistryOutput.model_validate_json(f.read())
+
+discovered: dict = {}
+for entry in registry_output.entries.values():
+    public_module_path = entry.public_module_path
+    function_name = entry.function_name
+    metadata = entry.metadata
+    json_schema = dict(entry.json_schema)
+    importable_reference = f'{public_module_path}.{function_name}'
+    tags = [TaskTag(t) for t in metadata.tags if t in [tt.value for tt in TaskTag]]
+
+    known_task = KnownTask(
+        importable_reference=importable_reference,
+        tags=tags,
+        registry_ref=0,
+        json_schema=json_schema,
+        description=metadata.description or None,
+    )
+    if function_name not in discovered:
+        discovered[function_name] = {public_module_path: known_task}
+    else:
+        known_task.registry_ref = len(discovered[function_name])
+        discovered[function_name][public_module_path] = known_task
+
 known_tasks.clear()
-known_tasks.update(_registry_output_to_known_tasks(registry_output))
+known_tasks.update(discovered)
 
+# --- Step 2: load spec.yaml, run only the schema-generation part. ---
 yaml = ruamel.yaml.YAML(typ='safe')
-spec = Spec.model_validate(yaml.load(Path('${WORKFLOW_DIR}/spec.yaml')))
+with open('${WORKFLOW_DIR}/spec.yaml') as f:
+    spec_dict = yaml.load(f)
+spec = Spec(**spec_dict)
+
 dc = DagCompiler(
     spec=spec,
     pkg_name_prefix='ecoscope-workflows',
     results_env_var='ECOSCOPE_WORKFLOWS_RESULTS',
-    registry_executable=Path('$REGISTRY_BIN'),
 )
-result = dc.get_rjsf().model_dump(by_alias=True, exclude_none=True)
+params_schema_hierarchical = dc.get_params_jsonschema(flat=False)
+if spec.rjsf_overrides:
+    params_schema_hierarchical = spec.rjsf_overrides.apply_overrides(params_schema_hierarchical)
 
+result = params_schema_hierarchical.model_dump(by_alias=True, exclude_none=True)
+
+from pathlib import Path
 out = Path('$GENERATED_DIR') / 'ecoscope_workflows_hansen_deforestation_workflow' / 'rjsf.json'
 out.write_text(json.dumps(result, indent=2) + '\n')
 print('written:', out)

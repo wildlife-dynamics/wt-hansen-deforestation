@@ -152,6 +152,13 @@ rjsf-overrides:
     Dashboard.properties.chart_widget_title.properties.var.default: "Forest Cover Trend Chart"
     Dashboard.properties.chart_widget_title.properties.var.description: "Title displayed on the forest cover trend chart."
 
+    # WT omits bound task arguments from forms. Share one declaration with the task below.
+    time_range.ecoscope:time_range: &time_range_options
+      default:
+        type: custom
+        since: '2001-01-01'
+        until: '2026-12-31'
+      alternatives: []
     time_range.properties.since.description: >-
       Start year of the analysis. The Hansen dataset baseline always starts from 2000.
     time_range.properties.until.description: >-
@@ -266,12 +273,7 @@ workflow:
     task: set_time_range
     partial:
       time_format: "%Y"
-      time_range_options:
-        default:
-          type: custom
-          since: '2001-01-01'
-          until: '2026-12-31'
-        alternatives: []
+      time_range_options: *time_range_options
 
   - name: Set Groupers
     id: groupers

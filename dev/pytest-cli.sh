@@ -228,6 +228,8 @@ run_single_test_case() {
 
 # Main logic: run all test cases or a single one
 if [ "$run_all" = true ]; then
+    run_cmd python -m unittest discover -s "$repo_root/tests" -v
+
     # Get all test case names from test-cases.yaml
     # tr -d '\r' removes carriage returns for Windows compatibility
     test_cases=($(yq 'keys | .[]' "$test_cases_file" | tr -d '"\r'))

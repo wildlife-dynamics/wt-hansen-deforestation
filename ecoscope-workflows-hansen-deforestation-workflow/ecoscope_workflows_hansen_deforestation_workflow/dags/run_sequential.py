@@ -121,7 +121,18 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             unpack_depth=1,
         )
         .with_tracing()
-        .partial(time_format="%Y", **(params.get("time_range") or {}))
+        .partial(
+            time_format="%Y",
+            time_range_options={
+                "default": {
+                    "type": "custom",
+                    "since": "2001-01-01",
+                    "until": "2026-12-31",
+                },
+                "alternatives": [],
+            },
+            **(params.get("time_range") or {}),
+        )
         .call()
     )
 

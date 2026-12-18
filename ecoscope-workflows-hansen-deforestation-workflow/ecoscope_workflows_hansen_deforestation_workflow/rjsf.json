@@ -42,8 +42,7 @@
           "description": "Start year of the analysis. The Hansen dataset baseline always starts from 2000.",
           "format": "date-time",
           "title": "Since",
-          "type": "string",
-          "default": "2000-01-01T00:00:00.000Z"
+          "type": "string"
         },
         "until": {
           "description": "End year of the analysis. Depends on the Hansen dataset selected (e.g. UMD/hansen/global_forest_change_2025_v1_13 covers up to 2025).",
@@ -63,7 +62,15 @@
       ],
       "type": "object",
       "description": "Choose the period of time to analyze.",
-      "title": "Time Range"
+      "title": "Time Range",
+      "ecoscope:time_range": {
+        "default": {
+          "type": "custom",
+          "since": "2001-01-01",
+          "until": "2026-12-31"
+        },
+        "alternatives": []
+      }
     },
     "groupers": {
       "additionalProperties": false,

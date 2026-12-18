@@ -9,7 +9,7 @@ channels = [
 ]
 
 [dependencies]
-wt-compiler = "==0.13.0"
+wt-compiler = "==0.14.0"
 graphviz = "*"
 
 [tasks.compile-hansen-deforestation]

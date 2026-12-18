@@ -17,7 +17,7 @@ platforms = [
 ]
 
 [dependencies.ecoscope-platform]
-version = ">=2.49.0,<3.0.0"
+version = ">=2.50.0,<3.0.0"
 channel = "https://repo.prefix.dev/ecoscope-workflows/"
 
 [dependencies.ecoscope-workflows-ext-custom]
